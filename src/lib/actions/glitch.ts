@@ -1,56 +1,42 @@
-import type { GlitchPartialOptions, PowerGlitch as PowerGlitchApi } from "powerglitch"
 import { fx } from "#lib/fx/preferences.svelte.js"
 
-type GlitchOpts = Omit<GlitchPartialOptions, "playMode"> & {
-  /** Event that triggers the glitch, on the element's parent. */
+type GlitchOpts = {
+  /** Event that triggers the glitch, on the element's parent (the whole link). */
   on?: keyof HTMLElementEventMap
 }
 
-type Controls = ReturnType<typeof PowerGlitchApi.glitch>
-
-const defaultOptions: GlitchPartialOptions = {
-  timing: {
-    duration: 10_000,
-    iterations: 1
-  },
-  glitchTimeSpan: {
-    start: 0.0,
-    end: 0.04
-  }
-}
+const ACTIVE = "text-glitching"
 
 /**
- * PowerGlitch animates from JS (Web Animations), so CSS media queries cannot stop it,
- * and it does not check the motion preference itself. It runs in "manual" mode here:
- * the trigger is our own listener, which checks `fx.enabled` on every event. The library
- * is only loaded, and the element only wrapped, on the first allowed trigger.
+ * Short text glitch, styled in app.css (`.text-glitch`): the text shakes while two
+ * coloured copies (from `data-text`) are sliced and shifted sideways. The trigger checks
+ * the fx preference on every event; the CSS is also gated on `data-fx="on"`.
  */
-export function glitch(node: HTMLElement, { on = "click", ...glitchOptions }: GlitchOpts = {}) {
-  // PowerGlitch wraps the node and stacks clones on top of it: listen on the parent
+export function glitch(node: HTMLElement, { on = "click" }: GlitchOpts = {}) {
   const target = node.parentElement ?? node
-  let controls: Promise<Controls> | undefined
+  node.classList.add("text-glitch")
+  node.dataset.text = node.textContent ?? ""
 
-  const handle = async () => {
+  const handle = () => {
     if (!fx.enabled) return
+    // Restart the animation if it is already playing
+    node.classList.remove(ACTIVE)
+    void node.offsetWidth
+    node.classList.add(ACTIVE)
+  }
 
-    controls ??= import("powerglitch").then(({ PowerGlitch }) =>
-      PowerGlitch.glitch(node, {
-        ...PowerGlitch.getDefaultOptions("click"),
-        ...defaultOptions,
-        ...glitchOptions,
-        playMode: "manual"
-      })
-    )
-    const ready = await controls
-    if (fx.enabled) ready.startGlitch()
+  const handleEnd = (event: AnimationEvent) => {
+    // Pseudo-element animations bubble here too: wait for the element's own
+    if (event.target === node && !event.pseudoElement) node.classList.remove(ACTIVE)
   }
 
   target.addEventListener(on, handle)
+  node.addEventListener("animationend", handleEnd)
 
   return {
     destroy() {
       target.removeEventListener(on, handle)
-      controls?.then((ready) => ready.stopGlitch())
+      node.removeEventListener("animationend", handleEnd)
     }
   }
 }

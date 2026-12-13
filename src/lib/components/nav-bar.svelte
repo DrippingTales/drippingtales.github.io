@@ -6,15 +6,15 @@
 
 <div class="select-none">
   <nav class="align-center mx-auto flex max-w-5xl flex-col justify-between sm:py-1">
-    <div class="flex flex-row justify-center space-x-2 sm:space-x-3">
+    <div class="flex flex-row items-baseline justify-center space-x-2 sm:space-x-3">
       <a href={resolve("/")} class={[page.url.pathname === "/" && "active"]}>
         <span use:glitch>home</span>
       </a>
-      <span>·</span>
+      <span class="separator" aria-hidden="true">·</span>
       <a href={resolve("/artists")} class={[page.url.pathname.startsWith("/artists") && "active"]}>
         <span use:glitch>artists</span>
       </a>
-      <span>·</span>
+      <span class="separator" aria-hidden="true">·</span>
       <a href={resolve("/music")} class={[page.url.pathname.startsWith("/music") && "active"]}>
         <span use:glitch>music</span>
       </a>
@@ -23,9 +23,14 @@
 </div>
 
 <style>
+  /* Same size as the links, so the dots share their baseline and sit mid x-height */
+  a,
+  .separator {
+    font-size: 1.15em;
+  }
+
   a {
     font-weight: bold;
-    font-size: 1.15em;
   }
 
   a.active {

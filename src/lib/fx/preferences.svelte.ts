@@ -42,7 +42,7 @@ class FxPreferences {
   /** Set to false when WebGL is missing, software-rendered or lost. */
   gpu = $state(true)
 
-  /** Motion effects (CSS animations, PowerGlitch, WebGL glitch). */
+  /** Motion effects (CSS animations, nav text glitch, WebGL glitch). */
   enabled = $derived(this.mode === "on" || (this.mode === "auto" && !this.reducedMotion))
 
   /** The WebGL glitch: needs motion, a GPU, and no data-saving request. */

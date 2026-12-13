@@ -16,6 +16,9 @@
   --surface-3: var(--gray-10);
   --surface-4: var(--gray-9);
   --border: var(--gray-9);
+  /* Header banner hues (flame, forest), brightened to read on black */
+  --banner-ember: hsl(23 80% 58%);
+  --banner-forest: hsl(207 45% 62%);
 }
 
 html,
@@ -237,4 +240,127 @@ li {
 
 .text-tertiary {
   color: var(--tertiary-color);
+}
+
+/* Text glitch, see src/lib/actions/glitch.ts */
+.text-glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.text-glitch::before,
+.text-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.text-glitch::before {
+  color: var(--banner-ember);
+}
+
+.text-glitch::after {
+  color: var(--banner-forest);
+}
+
+:root[data-fx="on"] .text-glitching {
+  animation: text-glitch-shake 400ms steps(1, end) both;
+}
+
+:root[data-fx="on"] .text-glitching::before,
+:root[data-fx="on"] .text-glitching::after {
+  visibility: visible;
+}
+
+:root[data-fx="on"] .text-glitching::before {
+  animation: text-glitch-slices-a 400ms steps(1, end) both;
+}
+
+:root[data-fx="on"] .text-glitching::after {
+  animation: text-glitch-slices-b 400ms steps(1, end) both;
+}
+
+@keyframes text-glitch-shake {
+  0% {
+    transform: translate(1px, 0);
+  }
+  20% {
+    transform: translate(-1px, 1px);
+  }
+  40% {
+    transform: translate(2px, -1px);
+  }
+  60% {
+    transform: translate(-1px, 0);
+  }
+  80% {
+    transform: translate(1px, 1px);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes text-glitch-slices-a {
+  0% {
+    clip-path: inset(10% 0 65% 0);
+    transform: translate(-4px, 0);
+  }
+  15% {
+    clip-path: inset(55% 0 20% 0);
+    transform: translate(3px, 0);
+  }
+  30% {
+    clip-path: inset(30% 0 50% 0);
+    transform: translate(-2px, 0);
+  }
+  45% {
+    clip-path: inset(75% 0 5% 0);
+    transform: translate(4px, 0);
+  }
+  60% {
+    clip-path: inset(5% 0 80% 0);
+    transform: translate(-3px, 0);
+  }
+  80% {
+    clip-path: inset(45% 0 40% 0);
+    transform: translate(1px, 0);
+  }
+  100% {
+    clip-path: inset(50% 0 50% 0);
+    transform: none;
+  }
+}
+
+@keyframes text-glitch-slices-b {
+  0% {
+    clip-path: inset(60% 0 15% 0);
+    transform: translate(3px, 0);
+  }
+  20% {
+    clip-path: inset(20% 0 60% 0);
+    transform: translate(-4px, 0);
+  }
+  35% {
+    clip-path: inset(80% 0 2% 0);
+    transform: translate(2px, 0);
+  }
+  50% {
+    clip-path: inset(35% 0 45% 0);
+    transform: translate(-3px, 0);
+  }
+  70% {
+    clip-path: inset(0 0 85% 0);
+    transform: translate(4px, 0);
+  }
+  85% {
+    clip-path: inset(65% 0 25% 0);
+    transform: translate(-1px, 0);
+  }
+  100% {
+    clip-path: inset(50% 0 50% 0);
+    transform: none;
+  }
 }
