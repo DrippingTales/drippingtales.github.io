@@ -57,11 +57,11 @@
           </a>
         </span>
       {:else if data.meta.kind == "album"}
-        <span
-          >Album by <a class="font-bold" href={resolve("/artists/[slug]", { slug: artistSlug })}
-            >{data.meta.artist}</a
-          ></span
-        >
+        <span>
+          Album by <a class="font-bold" href={resolve("/artists/[slug]", { slug: artistSlug })}>
+            {data.meta.artist}
+          </a>
+        </span>
       {:else if data.meta.kind == "compilation"}
         Compilation
       {/if}
@@ -83,14 +83,16 @@
   <div class="flex flex-col text-center">
     <div>
       {#if data.meta.artwork_by.link}
-        <span
-          >Artwork by <a
+        <span>
+          Artwork by <a
             class="font-bold"
             href={data.meta.artwork_by.link}
             target="_blank"
-            rel="external noopener noreferrer">{data.meta.artwork_by.name}</a
-          ></span
-        >
+            rel="external noopener noreferrer"
+          >
+            {data.meta.artwork_by.name}
+          </a>
+        </span>
       {:else}
         <span>Artwork by {data.meta.artwork_by.name}</span>
       {/if}
@@ -98,14 +100,16 @@
 
     <div>
       {#if data.meta.master_by.link}
-        <span
-          >Master by <a
+        <span>
+          Master by <a
             class="font-bold"
             href={data.meta.master_by.link}
             target="_blank"
-            rel="external noopener noreferrer">{data.meta.master_by.name}</a
-          ></span
-        >
+            rel="external noopener noreferrer"
+          >
+            {data.meta.master_by.name}
+          </a>
+        </span>
       {:else}
         <span>Master by {data.meta.master_by.name}</span>
       {/if}
@@ -131,16 +135,20 @@
           title="Dripping Tales Records"
           target="_blank"
           rel="external noopener noreferrer"
-          style="color: #cccccc; text-decoration: none;">Dripping Tales Records</a
+          style="color: #cccccc; text-decoration: none;"
         >
+          Dripping Tales Records
+        </a>
         ·
         <a
           href={data.meta.social.soundcloud}
           title={data.meta.name}
           target="_blank"
           rel="external noopener noreferrer"
-          style="color: #cccccc; text-decoration: none;">{data.meta.name}</a
+          style="color: #cccccc; text-decoration: none;"
         >
+          {data.meta.name}
+        </a>
       </div>
     </div>
   {/if}
