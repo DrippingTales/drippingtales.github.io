@@ -29,8 +29,8 @@ mise run build
 
 Format the code with `mise exec -- bun fmt` (configured by `.prettierrc`; editors can use the Prettier extension with the same config).
 
-The local pre-commit hook runs `mise run pre-commit`, which runs the lint and
-check tasks. Install or refresh it after cloning with:
+The local pre-commit hook runs `mise run pre-commit`, which runs the lint,
+check and build tasks. Install or refresh it after cloning with:
 
 ```sh
 mise generate git-pre-commit --write --task=pre-commit
