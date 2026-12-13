@@ -3,8 +3,7 @@
   "type": "module",
   "private": true,
   "engines": {
-    "node": ">=24 <25",
-    "npm": ">=12 <13"
+    "bun": ">=1.4 <2"
   },
   "imports": {
     "#lib": "./src/lib/index.js",
@@ -16,8 +15,8 @@
     "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-    "format": "prettier --write .",
-    "lint": "prettier --check . && eslint ."
+    "format": "bun fmt",
+    "lint": "bun fmt --check && eslint ."
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

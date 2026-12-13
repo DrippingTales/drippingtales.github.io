@@ -1,18 +1,17 @@
 [tools]
-node = "24.21.0"
-npm = "12.2.0"
+bun = "1.4"
 
 [tasks.lint]
 description = "Check formatting and lint the project"
-run = "npm run lint"
+run = "bun run lint"
 
 [tasks.check]
 description = "Run Svelte and TypeScript checks"
-run = "npm run check"
+run = "bun run check"
 
 [tasks.build]
 description = "Build the production site"
-run = "npm run build"
+run = "bun run build"
 
 [tasks.pre-commit]
 description = "Run checks required before committing"
@@ -20,5 +19,5 @@ run = [
   "mise current",
   { task = "lint" },
   { task = "check" },
-  { task = "build" },
+  { task = "build" }
 ]

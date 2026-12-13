@@ -8,15 +8,15 @@ This project pins its development toolchain with [mise](https://mise.jdx.dev/).
 
 ```sh
 mise install
-mise exec -- npm ci
+mise exec -- bun install --frozen-lockfile
 ```
 
-Run project commands through mise to use the pinned Node.js and npm versions:
+Run project commands through mise to use the pinned Bun version:
 
 ```sh
-mise exec -- npm run dev
-mise exec -- npm run check
-mise exec -- npm run build
+mise exec -- bun run dev
+mise exec -- bun run check
+mise exec -- bun run build
 ```
 
 Mise also provides the project checks as tasks:
@@ -26,6 +26,8 @@ mise run lint
 mise run check
 mise run build
 ```
+
+Format the code with `mise exec -- bun fmt` (configured by `.prettierrc`; editors can use the Prettier extension with the same config).
 
 The local pre-commit hook runs `mise run pre-commit`, which runs the lint and
 check tasks. Install or refresh it after cloning with:
