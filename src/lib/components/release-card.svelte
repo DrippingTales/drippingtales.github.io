@@ -28,12 +28,10 @@
   <div class="border-t-1 border-gray-700 py-4">
     <div class="text-center text-xl font-bold">{props.release.name}</div>
     <div class="flex flex-row flex-wrap justify-center space-y-2 space-x-2">
-      {#if props.release.kind == "album"}
-        <span>Album by {props.release.artist}</span>
-      {:else if props.release.kind == "compilation"}
+      {#if props.release.kind.toLowerCase() === "album" || props.release.kind.toLowerCase() === "ep"}
+        <span>{props.release.kind} by {props.release.artist}</span>
+      {:else if props.release.kind.toLowerCase() === "compilation"}
         <span>Compilation</span>
-      {:else if props.release.kind == "ep"}
-        <span>EP by {props.release.artist}</span>
       {/if}
     </div>
   </div>

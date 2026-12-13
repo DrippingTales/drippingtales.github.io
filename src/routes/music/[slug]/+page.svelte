@@ -4,19 +4,11 @@
   import SocialLinks from "#lib/components/social-links.svelte"
   import SeoTags from "#lib/components/seo-tags.svelte"
   import { getLanguage } from "#lib/languages.js"
+  import { slugifyArtistName } from "#lib/utils.js"
 
   let { data } = $props()
   let imageUrl = $derived(`/assets/music/${data.meta.slug}.avif`)
-  let artistSlug = $derived(slugify(data.meta.artist ?? ""))
-
-  function slugify(name: string) {
-    return name
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "") // remove accents
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/(^-|-$)/g, "")
-  }
+  let artistSlug = $derived(slugifyArtistName(data.meta.artist ?? ""))
 
   const language = getLanguage()
 
@@ -49,21 +41,19 @@
 
     <div class="text-center font-bold">
       {data.meta.date.toString().slice(0, 4)} -
-      {#if data.meta.kind == "ep"}
+      {#if data.meta.kind.toLowerCase() === "ep" || data.meta.kind.toLowerCase() === "album"}
         <span>
-          EP by
-          <a class="font-bold" href={resolve("/artists/[slug]", { slug: artistSlug })}>
-            {data.meta.artist}
-          </a>
+          {#if data.routeDisponible}
+            {data.meta.kind} by
+            <a class="font-bold" href={resolve("/artists/[slug]", { slug: artistSlug })}>
+              {data.meta.artist}</a
+            >
+          {:else}
+            {data.meta.kind} by {data.meta.artist}
+          {/if}
         </span>
-      {:else if data.meta.kind == "album"}
-        <span>
-          Album by <a class="font-bold" href={resolve("/artists/[slug]", { slug: artistSlug })}>
-            {data.meta.artist}
-          </a>
-        </span>
-      {:else if data.meta.kind == "compilation"}
-        Compilation
+      {:else}
+        {data.meta.kind}
       {/if}
     </div>
   </div>

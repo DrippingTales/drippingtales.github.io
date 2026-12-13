@@ -1,7 +1,7 @@
 ---
 name: Le Vent du Nord
 artist: Various artists
-kind: compilation
+kind: Compilation
 date: 2026-02-17
 storytelling:
   fr: |

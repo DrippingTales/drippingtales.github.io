@@ -1,7 +1,7 @@
 ---
 name: Nova Chimera
 artist: Lesky
-kind: ep
+kind: EP
 date: 2024-05-16
 storytelling:
   en: |

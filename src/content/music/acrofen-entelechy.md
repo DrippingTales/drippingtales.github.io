@@ -1,7 +1,7 @@
 ---
 name: Entelechy
 artist: Acröfen
-kind: ep
+kind: EP
 date: 2026-04-23
 storytelling:
   en: |
