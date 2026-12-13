@@ -29,7 +29,7 @@ body {
   padding: 0;
 }
 
-.fade-in {
+:root[data-fx="on"] .fade-in {
   animation: fade-in 650ms ease-in-out both;
 }
 
@@ -43,30 +43,35 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .fade-in {
-    animation: none;
-  }
-}
-
-@keyframes bg-scrolling {
-  0% {
-    background-position: 0px 0px;
-  }
-  100% {
-    background-position: 50px 50px;
-  }
-}
-
 html {
   color: var(--text-1);
   accent-color: var(--link);
   background-color: var(--background-color);
+}
+
+/* Background pattern on its own fixed layer, one scroll step larger than the viewport:
+   moving it with transform is composited, no repaint of the page */
+html::before {
+  content: "";
+  position: fixed;
+  inset: -50px 0 0 -50px;
+  z-index: -1;
+  pointer-events: none;
   background-image: url("/assets/main/background.svg");
 }
 
-@media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
-  html {
+@keyframes bg-scrolling {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(50px, 50px, 0);
+  }
+}
+
+@media (min-width: 640px) {
+  :root[data-fx="on"]::before {
+    will-change: transform;
     animation: bg-scrolling 20s infinite;
   }
 }

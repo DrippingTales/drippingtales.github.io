@@ -21,14 +21,11 @@
 
 <style>
   .image-fade {
-    animation: idle-glitch 3s steps(3, end) infinite;
     mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .image-fade {
-      animation: none;
-    }
+  :global(:root[data-fx="on"]) .image-fade {
+    animation: idle-glitch 3s steps(3, end) infinite;
   }
 
   @keyframes idle-glitch {

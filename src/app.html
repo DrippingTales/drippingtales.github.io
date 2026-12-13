@@ -48,6 +48,17 @@
         if (!available.includes(lang)) lang = "en"
         document.documentElement.setAttribute("data-lang", lang)
       })()
+      // Same rule as src/lib/fx/preferences.svelte.ts, applied before first paint
+      ;(function () {
+        var mode
+        try {
+          mode = localStorage.getItem("fx")
+        } catch (e) {}
+        var on =
+          mode === "on" ||
+          (mode !== "off" && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document.documentElement.setAttribute("data-fx", on ? "on" : "off")
+      })()
     </script>
     %sveltekit.head%
   </head>
