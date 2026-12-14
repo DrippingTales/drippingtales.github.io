@@ -56,16 +56,18 @@ html.custom-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
-/* Background: a tinted crosshatch with a soft colour glow showing through its gaps.
-   Still (phones, effects off), both share one fixed layer. In motion, the glow and
-   concentric rings over the pattern (a moiré) get their own layers, moved by transform
-   only */
+/* Background: a tinted crosshatch with a soft colour glow showing through its gaps, and
+   concentric rings over it drawing a moiré. Still (phones, effects off), all three share
+   one fixed layer. In motion, the glow and the rings get their own layers, moved by
+   transform only */
 :root {
   /* Letter edges split violet and teal, like the glitch: titles and drop caps */
   --split-shadow:
     -0.05em 0 hsl(275 75% 60% / 0.75), 0.05em 0 hsl(190 70% 55% / 0.75),
     0 0 0.6em hsl(275 70% 50% / 0.35);
   --bg-pattern: url("/assets/main/background.svg");
+  /* At the pattern's 10px step: crossing its grid, they draw rosettes */
+  --bg-rings: repeating-radial-gradient(circle, rgb(5 5 5 / 0.6) 0 3px, transparent 3px 10px);
   --bg-glow:
     radial-gradient(40% 35% at 25% 30%, hsl(275 60% 45% / 0.35), transparent),
     radial-gradient(35% 40% at 75% 65%, hsl(207 45% 45% / 0.3), transparent),
@@ -78,7 +80,7 @@ html::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: var(--bg-pattern), var(--bg-glow);
+  background-image: var(--bg-rings), var(--bg-pattern), var(--bg-glow);
 }
 
 @keyframes glow-drift {
@@ -116,17 +118,15 @@ html::before {
     animation: glow-drift 90s ease-in-out infinite alternate;
   }
 
-  /* Rings at the pattern's 10px step: crossing its grid, they draw rosettes that reshape
-     as their centre drifts. Turned slightly, as Firefox moves unturned layers by whole
-     pixels, which the moiré magnifies into jumps */
+  /* The rosettes reshape as the rings' centre drifts. Turned slightly, as Firefox moves
+     unturned layers by whole pixels, which the moiré magnifies into jumps */
   :root[data-fx="on"] body::before {
     content: "";
     position: fixed;
     inset: -150px;
     z-index: -1;
     pointer-events: none;
-    opacity: 0.6;
-    background-image: repeating-radial-gradient(circle, #050505 0 3px, transparent 3px 10px);
+    background-image: var(--bg-rings);
     rotate: 1deg;
     will-change: transform;
     animation: moire-drift 60s ease-in-out infinite alternate;
