@@ -41,7 +41,6 @@ export type Release = {
 export type MetaInfo = {
   title?: string
   description?: string
-  author?: string
   image?: string
   url?: string
   keywords?: string[]

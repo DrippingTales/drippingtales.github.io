@@ -10,7 +10,23 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      pages: read
     steps:
+      - name: Read Pages settings
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Check Pages origin
+        env:
+          ORIGIN: ${{ steps.pages.outputs.origin }}
+        run: |
+          if [ -z "$ORIGIN" ]; then
+            echo "::error::No GitHub Pages origin: check Settings > Pages"
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@v6
 
@@ -35,6 +51,8 @@ jobs:
 
       - name: Build
         run: bun run build
+        env:
+          VITE_ORIGIN: ${{ steps.pages.outputs.origin }}
 
       - name: Upload Artifacts
         if: github.ref == 'refs/heads/main'
