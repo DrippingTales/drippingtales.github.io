@@ -128,10 +128,19 @@
     z-index: 60; /* above the sticky header */
     pointer-events: none;
     visibility: hidden;
+    opacity: 0;
   }
 
   .page-scrollbar.needed {
     visibility: visible;
+    opacity: 1;
+  }
+
+  /* Visibility flips at the start of a fade-in and at the end of a fade-out */
+  :global(:root[data-fx="on"]) .page-scrollbar {
+    transition:
+      opacity 200ms ease,
+      visibility 200ms;
   }
 
   .thumb {
