@@ -1,7 +1,6 @@
 @import "open-props/style";
 @import "open-props/buttons";
 @import "tailwindcss";
-@config "../tailwind.config.ts";
 
 :root {
   --primary-color: #ffffff;
