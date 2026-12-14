@@ -4,7 +4,7 @@
 </script>
 
 <header class="fade-in sticky top-0 z-50 flex flex-col shadow-xl shadow-black">
-  <div class="overflow-hidden border-gray-700 bg-black">
+  <div class="overflow-hidden border-gray-700 bg-black/80">
     <Banner />
   </div>
 

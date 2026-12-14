@@ -56,30 +56,76 @@ html.custom-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
-/* Background pattern on its own fixed layer, one scroll step larger than the viewport:
-   moving it with transform is composited, no repaint of the page */
+/* Background: a tinted crosshatch with a soft colour glow showing through its gaps.
+   Still (phones, effects off), both share one fixed layer. In motion, the glow and
+   concentric rings over the pattern (a moiré) get their own layers, moved by transform
+   only */
+:root {
+  --bg-pattern: url("/assets/main/background.svg");
+  --bg-glow:
+    radial-gradient(40% 35% at 25% 30%, hsl(275 60% 45% / 0.35), transparent),
+    radial-gradient(35% 40% at 75% 65%, hsl(207 45% 45% / 0.3), transparent),
+    radial-gradient(30% 30% at 60% 20%, hsl(23 80% 45% / 0.2), transparent);
+}
+
 html::before {
   content: "";
   position: fixed;
-  inset: -50px 0 0 -50px;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: url("/assets/main/background.svg");
+  background-image: var(--bg-pattern), var(--bg-glow);
 }
 
-@keyframes bg-scrolling {
+@keyframes glow-drift {
   from {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(-4%, -3%, 0) scale(1);
   }
   to {
-    transform: translate3d(50px, 50px, 0);
+    transform: translate3d(4%, 3%, 0) scale(1.05);
+  }
+}
+
+@keyframes moire-drift {
+  from {
+    transform: translate3d(-120px, -80px, 0);
+  }
+  to {
+    transform: translate3d(120px, 80px, 0);
   }
 }
 
 @media (min-width: 640px) {
   :root[data-fx="on"]::before {
+    background-image: var(--bg-pattern);
+  }
+
+  /* Behind the pattern, larger than the viewport for its drift */
+  :root[data-fx="on"]::after {
+    content: "";
+    position: fixed;
+    inset: -10%;
+    z-index: -2;
+    pointer-events: none;
+    background-image: var(--bg-glow);
     will-change: transform;
-    animation: bg-scrolling 20s infinite;
+    animation: glow-drift 90s ease-in-out infinite alternate;
+  }
+
+  /* Rings at the pattern's 10px step: crossing its grid, they draw rosettes that reshape
+     as their centre drifts. Turned slightly, as Firefox moves unturned layers by whole
+     pixels, which the moiré magnifies into jumps */
+  :root[data-fx="on"] body::before {
+    content: "";
+    position: fixed;
+    inset: -150px;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.6;
+    background-image: repeating-radial-gradient(circle, #050505 0 3px, transparent 3px 10px);
+    rotate: 1deg;
+    will-change: transform;
+    animation: moire-drift 60s ease-in-out infinite alternate;
   }
 }
 
