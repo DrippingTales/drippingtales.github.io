@@ -4,18 +4,19 @@
   type Icon = {
     key: Exclude<keyof SocialLinks, "soundcloud_embed">
     label: string
-    hover: string
+    color: string
     viewBox: string
     paths: { d: string; fillRule?: "evenodd"; clipRule?: "evenodd"; transform?: string }[]
   }
 
   let props: SocialLinks = $props()
+  const uid = $props.id()
 
   const icons: Icon[] = [
     {
       key: "spotify",
       label: "Spotify",
-      hover: "group-hover:fill-green-500",
+      color: "fill-green-500",
       viewBox: "-3 -3 38 38",
       paths: [
         {
@@ -26,7 +27,7 @@
     {
       key: "deezer",
       label: "Deezer",
-      hover: "group-hover:fill-purple-500",
+      color: "fill-purple-500",
       viewBox: "-136 -136 1705 1703",
       paths: [
         {
@@ -38,7 +39,7 @@
     {
       key: "apple_music",
       label: "Apple Music",
-      hover: "group-hover:fill-rose-500",
+      color: "fill-rose-500",
       viewBox: "-2.3 -2.3 28.6 28.6",
       paths: [
         {
@@ -49,7 +50,7 @@
     {
       key: "soundcloud",
       label: "Soundcloud",
-      hover: "group-hover:fill-orange-500",
+      color: "fill-orange-500",
       viewBox: "0 -4.5 20 20",
       paths: [
         {
@@ -61,14 +62,14 @@
     {
       key: "bandcamp",
       label: "Bandcamp",
-      hover: "group-hover:fill-teal-600",
+      color: "fill-teal-600",
       viewBox: "0 0 512 512",
       paths: [{ d: "M354.27,407.291H0.5l157.231-302.582H511.5L354.27,407.291z" }]
     },
     {
       key: "youtube",
       label: "YouTube",
-      hover: "group-hover:fill-red-600",
+      color: "fill-red-600",
       viewBox: "0 0 256 256",
       paths: [
         {
@@ -79,7 +80,7 @@
     {
       key: "discord",
       label: "Discord",
-      hover: "group-hover:fill-indigo-700",
+      color: "fill-indigo-700",
       viewBox: "0 0 24 24",
       paths: [
         {
@@ -90,7 +91,7 @@
     {
       key: "instagram",
       label: "Instagram",
-      hover: "group-hover:fill-pink-500",
+      color: "fill-pink-500",
       viewBox: "0 0 24 24",
       paths: [
         {
@@ -103,7 +104,7 @@
     {
       key: "facebook",
       label: "Facebook",
-      hover: "group-hover:fill-blue-600",
+      color: "fill-blue-600",
       viewBox: "0 0 24 24",
       paths: [
         {
@@ -116,7 +117,7 @@
     {
       key: "email",
       label: "Email",
-      hover: "group-hover:fill-red-400",
+      color: "fill-red-400",
       viewBox: "0 0 24 24",
       paths: [
         {
@@ -128,21 +129,28 @@
       ]
     }
   ]
+
+  let links = $derived(
+    icons.flatMap((icon) => {
+      const value = props[icon.key]
+      return value ? [{ icon, value }] : []
+    })
+  )
 </script>
 
 <div class="flex h-6 flex-row justify-center gap-6">
-  {#each icons as icon (icon.key)}
-    {@const value = props[icon.key]}
-    {#if value}
-      <a
-        href={icon.key === "email" ? `mailto:${value}` : value}
-        target={icon.key === "email" ? undefined : "_blank"}
-        rel="external noopener noreferrer"
-        aria-label={icon.label}
-        class="group relative flex items-center gap-2 rounded-lg font-medium text-white"
-      >
-        <span class="tooltip">{icon.label}</span>
-        <svg class={["svg-icon fill-white", icon.hover]} viewBox={icon.viewBox} aria-hidden="true">
+  {#each links as { icon, value }, index (icon.key)}
+    <a
+      href={icon.key === "email" ? `mailto:${value}` : value}
+      target={icon.key === "email" ? undefined : "_blank"}
+      rel="external noopener noreferrer"
+      aria-label={icon.label}
+      class="group relative flex items-center gap-2 rounded-lg font-medium text-white"
+      style:--index={index}
+    >
+      <span class="tooltip">{icon.label}</span>
+      <svg class="fill-white" viewBox={icon.viewBox} aria-hidden="true">
+        <g id="{uid}-{icon.key}">
           {#each icon.paths as path (path.d)}
             <path
               d={path.d}
@@ -151,9 +159,13 @@
               transform={path.transform}
             />
           {/each}
-        </svg>
-      </a>
-    {/if}
+        </g>
+      </svg>
+      <!-- Fading opacity is composited, unlike animating fill -->
+      <svg class={["brand", icon.color]} viewBox={icon.viewBox} aria-hidden="true">
+        <use href="#{uid}-{icon.key}" />
+      </svg>
+    </a>
   {/each}
 </div>
 
@@ -179,9 +191,27 @@
     opacity: 1;
   }
 
-  .svg-icon {
-    transition:
-      fill 150ms ease,
-      stroke 150ms ease;
+  .brand {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease;
+  }
+
+  /* !important outranks the running flash, which then finishes unseen instead of restarting */
+  .group:hover .brand {
+    opacity: 1 !important;
+  }
+
+  :global(:root[data-fx="on"]) .brand {
+    animation: flash 2500ms ease calc(var(--index) * 200ms);
+  }
+
+  @keyframes flash {
+    50% {
+      opacity: 1;
+    }
   }
 </style>
