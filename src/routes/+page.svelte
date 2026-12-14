@@ -15,7 +15,7 @@
   }
 
   let { data } = $props()
-  let lastReleases = $derived([data.releases[0], data.releases[1], data.releases[2]])
+  let lastReleases = $derived(data.releases.slice(0, 3))
 </script>
 
 <svelte:head>
