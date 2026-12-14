@@ -139,17 +139,19 @@
 </script>
 
 <div class="flex h-6 flex-row justify-center gap-6">
-  {#each links as { icon, value }, index (icon.key)}
+  {#each links as { icon, value } (icon.key)}
     <a
       href={icon.key === "email" ? `mailto:${value}` : value}
       target={icon.key === "email" ? undefined : "_blank"}
       rel="external noopener noreferrer"
       aria-label={icon.label}
-      class="group relative flex items-center gap-2 rounded-lg font-medium text-white"
-      style:--index={index}
+      class="group relative isolate flex items-center gap-2 rounded-lg font-medium text-white"
     >
       <span class="tooltip">{icon.label}</span>
-      <svg class="fill-white" viewBox={icon.viewBox} aria-hidden="true">
+      <svg class={["glow", icon.color]} viewBox={icon.viewBox} aria-hidden="true">
+        <use href="#{uid}-{icon.key}" />
+      </svg>
+      <svg class={icon.color} viewBox={icon.viewBox} aria-hidden="true">
         <g id="{uid}-{icon.key}">
           {#each icon.paths as path (path.d)}
             <path
@@ -160,10 +162,6 @@
             />
           {/each}
         </g>
-      </svg>
-      <!-- Fading opacity is composited, unlike animating fill -->
-      <svg class={["brand", icon.color]} viewBox={icon.viewBox} aria-hidden="true">
-        <use href="#{uid}-{icon.key}" />
       </svg>
     </a>
   {/each}
@@ -184,34 +182,48 @@
     white-space: nowrap;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 150ms ease;
   }
 
-  .group:hover .tooltip {
+  .group:focus-visible .tooltip {
     opacity: 1;
   }
 
-  .brand {
+  /* Blurred once: only its opacity and scale change */
+  .glow {
     position: absolute;
     top: 0;
     left: 0;
+    z-index: -1;
     opacity: 0;
+    scale: 0.7;
+    filter: blur(6px);
     pointer-events: none;
-    transition: opacity 150ms ease;
   }
 
-  /* !important outranks the running flash, which then finishes unseen instead of restarting */
-  .group:hover .brand {
-    opacity: 1 !important;
+  .group:focus-visible .glow {
+    opacity: 0.6;
+    scale: 1.4;
   }
 
-  :global(:root[data-fx="on"]) .brand {
-    animation: flash 2500ms ease calc(var(--index) * 200ms);
-  }
-
-  @keyframes flash {
-    50% {
+  /* Touch keeps :hover after a tap, so only real hovering shows them */
+  @media (hover: hover) {
+    .group:hover .tooltip {
       opacity: 1;
     }
+
+    .group:hover .glow {
+      opacity: 0.6;
+      scale: 1.4;
+    }
+  }
+
+  :global(:root[data-fx="on"]) .tooltip {
+    transition: opacity 300ms ease;
+  }
+
+  :global(:root[data-fx="on"]) .glow {
+    transition:
+      opacity 300ms ease,
+      scale 300ms ease;
   }
 </style>
