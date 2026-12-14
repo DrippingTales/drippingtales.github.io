@@ -34,7 +34,7 @@
     </div>
 
     <hgroup>
-      <div class="highlight mx-auto w-fit bg-black/80 px-2 py-1 text-center text-3xl">
+      <div class="mx-auto w-fit bg-black/80 px-2 py-1 text-center text-3xl">
         {data.meta.name}
       </div>
     </hgroup>

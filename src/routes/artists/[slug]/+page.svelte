@@ -29,7 +29,7 @@
     </div>
 
     <hgroup class="relative z-1">
-      <div class="highlight mx-auto -mt-6 w-fit bg-black/80 px-2 py-1 text-center text-3xl">
+      <div class="mx-auto -mt-6 w-fit bg-black/80 px-2 py-1 text-center text-3xl">
         {data.meta.name}
       </div>
     </hgroup>

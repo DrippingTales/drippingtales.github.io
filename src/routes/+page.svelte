@@ -34,9 +34,7 @@
   </div>
   <div class="mx-auto space-y-4">
     <hgroup>
-      <div class="highlight mx-auto w-fit bg-black/80 px-2 py-1 text-center text-3xl">
-        Latest releases
-      </div>
+      <div class="mx-auto w-fit bg-black/80 px-2 py-1 text-center text-3xl">Latest releases</div>
     </hgroup>
 
     <div
@@ -54,7 +52,7 @@
 
   <div class="space-y-4">
     <hgroup>
-      <div class="highlight mx-auto w-fit bg-black/80 px-2 py-1 text-center text-3xl">About</div>
+      <div class="mx-auto w-fit bg-black/80 px-2 py-1 text-center text-3xl">About</div>
     </hgroup>
 
     {#if language.current === "fr"}
