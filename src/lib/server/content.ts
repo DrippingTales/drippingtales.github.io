@@ -7,13 +7,16 @@ function slugOf(path: string) {
   return path.slice(path.lastIndexOf("/") + 1, -".md".length)
 }
 
+/** Alphabetical */
 export function listArtists(): Artist[] {
   const pages = import.meta.glob<Omit<ArtistPage, "slug">>("/src/content/artists/*.md", {
     eager: true,
     import: "frontmatter"
   })
 
-  return Object.entries(pages).map(([path, { name }]) => ({ name, slug: slugOf(path) }))
+  return Object.entries(pages)
+    .map(([path, { name }]) => ({ name, slug: slugOf(path) }))
+    .sort((a, b) => a.slug.localeCompare(b.slug))
 }
 
 /** Newest first */
