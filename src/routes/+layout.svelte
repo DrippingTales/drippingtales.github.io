@@ -14,6 +14,7 @@
 </script>
 
 <div class="layout">
+  <div class="backdrop" aria-hidden="true"><div></div></div>
   <Header />
 
   <main class="mx-auto my-auto w-full max-w-5xl min-w-0 p-4 sm:p-8">
@@ -29,6 +30,7 @@
 
 <style>
   .layout {
+    position: relative;
     max-height: 100% !important;
     min-height: 100vh !important;
     margin: 0;

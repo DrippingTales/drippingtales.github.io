@@ -56,10 +56,11 @@ html.custom-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
-/* Background: a tinted crosshatch with a soft colour glow showing through its gaps, and
-   concentric rings over it drawing a moiré. Still (phones, effects off), all three share
-   one fixed layer. In motion, the glow and the rings get their own layers, moved by
-   transform only */
+/* Background, scrolling with the content: a tinted crosshatch with a soft colour glow
+   through its gaps, repeated every screen, and concentric rings over it, centred on the
+   first screen, drawing a moiré. All still by default; with effects on, on wide screens,
+   the glow and the rings drift on their own layers, by transform only. Drawn by the
+   .backdrop element of the layout */
 :root {
   /* Letter edges split violet and teal, like the glitch: titles and drop caps */
   --split-shadow:
@@ -67,20 +68,37 @@ html.custom-scrollbar::-webkit-scrollbar {
     0 0 0.6em hsl(275 70% 50% / 0.35);
   --bg-pattern: url("/assets/main/background.svg");
   /* At the pattern's 10px step: crossing its grid, they draw rosettes */
-  --bg-rings: repeating-radial-gradient(circle, rgb(5 5 5 / 0.6) 0 3px, transparent 3px 10px);
+  --bg-ring-stops: rgb(5 5 5 / 0.6) 0 3px, transparent 3px 10px;
   --bg-glow:
     radial-gradient(40% 35% at 25% 30%, hsl(275 60% 45% / 0.35), transparent),
     radial-gradient(35% 40% at 75% 65%, hsl(207 45% 45% / 0.3), transparent),
     radial-gradient(30% 30% at 60% 20%, hsl(23 80% 45% / 0.2), transparent);
 }
 
-html::before {
-  content: "";
-  position: fixed;
+/* Spans the whole page; clips the drifting layers, which overhang it */
+.backdrop {
+  position: absolute;
   inset: 0;
   z-index: -1;
+  overflow: clip;
   pointer-events: none;
-  background-image: var(--bg-rings), var(--bg-pattern), var(--bg-glow);
+  background-image: var(--bg-glow);
+  background-size: 100% 100vh;
+}
+
+.backdrop > div,
+.backdrop::after {
+  position: absolute;
+  inset: 0;
+}
+
+.backdrop > div {
+  background-image: var(--bg-pattern);
+}
+
+.backdrop::after {
+  content: "";
+  background-image: repeating-radial-gradient(circle at 50% 50vh, var(--bg-ring-stops));
 }
 
 @keyframes glow-drift {
@@ -102,31 +120,29 @@ html::before {
 }
 
 @media (min-width: 640px) {
-  :root[data-fx="on"]::before {
-    background-image: var(--bg-pattern);
+  :root[data-fx="on"] .backdrop {
+    background-image: none;
   }
 
-  /* Behind the pattern, larger than the viewport for its drift */
-  :root[data-fx="on"]::after {
+  /* Under the crosshatch, as it comes first */
+  :root[data-fx="on"] .backdrop::before {
     content: "";
-    position: fixed;
+    position: absolute;
     inset: -10%;
-    z-index: -2;
-    pointer-events: none;
     background-image: var(--bg-glow);
+    background-size: 100% 100vh;
     will-change: transform;
     animation: glow-drift 90s ease-in-out infinite alternate;
   }
 
   /* The rosettes reshape as the rings' centre drifts. Turned slightly, as Firefox moves
      unturned layers by whole pixels, which the moiré magnifies into jumps */
-  :root[data-fx="on"] body::before {
-    content: "";
-    position: fixed;
-    inset: -150px;
-    z-index: -1;
-    pointer-events: none;
-    background-image: var(--bg-rings);
+  :root[data-fx="on"] .backdrop::after {
+    inset: -200px;
+    background-image: repeating-radial-gradient(
+      circle at 50% calc(50vh + 200px),
+      var(--bg-ring-stops)
+    );
     rotate: 1deg;
     will-change: transform;
     animation: moire-drift 60s ease-in-out infinite alternate;
