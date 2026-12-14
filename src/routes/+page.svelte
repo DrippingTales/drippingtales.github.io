@@ -3,7 +3,7 @@
   import { resolve } from "$app/paths"
   import SocialLinks from "#lib/components/social-links.svelte"
   import ReleaseCard from "#lib/components/release-card.svelte"
-  import { getLanguage } from "#lib/languages.js"
+  import { language } from "#lib/languages.svelte.js"
   import SeoTags from "#lib/components/seo-tags.svelte"
 
   let seoTags = {
@@ -16,7 +16,6 @@
 
   let { data } = $props()
   let lastReleases = $derived([data.releases[0], data.releases[1], data.releases[2]])
-  const language = getLanguage()
 </script>
 
 <svelte:head>
@@ -58,7 +57,7 @@
       <div class="highlight mx-auto w-fit bg-black/80 px-2 py-1 text-center text-3xl">About</div>
     </hgroup>
 
-    {#if language == "fr"}
+    {#if language.current === "fr"}
       <p class="text-center">
         Dripping Tales Records est un collectif d'amis passionnés par les univers sombres et
         envoûtants de la trance psychédélique. Sa mission est de partager le travail d'artistes

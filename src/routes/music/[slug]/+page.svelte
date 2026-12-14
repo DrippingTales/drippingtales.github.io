@@ -3,7 +3,7 @@
   import { resolve } from "$app/paths"
   import SocialLinks from "#lib/components/social-links.svelte"
   import SeoTags from "#lib/components/seo-tags.svelte"
-  import { getLanguage } from "#lib/languages.js"
+  import { language } from "#lib/languages.svelte.js"
   import { describeReleaseKind } from "#lib/releases.js"
   import { slugifyArtistName } from "#lib/utils.js"
 
@@ -11,8 +11,6 @@
   let imageUrl = $derived(`/assets/music/${data.meta.slug}.avif`)
   let artistSlug = $derived(slugifyArtistName(data.meta.artist ?? ""))
   let kind = $derived(describeReleaseKind(data.meta.kind))
-
-  const language = getLanguage()
 
   let seoTags = $derived({
     title: `Release: ${data.meta.name} (${data.meta.date.slice(0, 4)})`,
@@ -68,7 +66,7 @@
   {/if}
 
   <div class="space-y-3 text-center">
-    {#each data.meta.storytelling[language].split(/[\r\n]+/) as paragraph, _id (_id)}
+    {#each data.meta.storytelling[language.current].split(/[\r\n]+/) as paragraph, _id (_id)}
       <p>{paragraph}</p>
     {/each}
   </div>

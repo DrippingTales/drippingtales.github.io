@@ -3,10 +3,14 @@
   import Footer from "#lib/components/footer.svelte"
   import PageScrollbar from "#lib/components/page-scrollbar.svelte"
   import PageTransition from "./transition.svelte"
+  import { onMount } from "svelte"
+  import { detectLanguage } from "#lib/languages.svelte.js"
 
   import "../app.css"
 
   let { children, data } = $props()
+
+  onMount(detectLanguage)
 </script>
 
 <div class="layout">

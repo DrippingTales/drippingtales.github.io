@@ -1,12 +1,11 @@
 <script lang="ts">
-  import { getLanguage } from "#lib/languages.js"
+  import { language } from "#lib/languages.svelte.js"
   import Image from "#lib/components/image.svelte"
   import SocialLinks from "#lib/components/social-links.svelte"
   import SeoTags from "#lib/components/seo-tags.svelte"
 
   let { data } = $props()
   let imageUrl = $derived(`/assets/artists/${data.meta.slug}.avif`)
-  const language = getLanguage()
 
   let seoTags = $derived({
     title: `Artist: ${data.meta.name}`,
@@ -63,7 +62,7 @@
   </div>
 
   <div class="space-y-3 text-center">
-    {#each data.meta.description[language].split(/[\r\n]+/) as paragraph, _id (_id)}
+    {#each data.meta.description[language.current].split(/[\r\n]+/) as paragraph, _id (_id)}
       <p>{paragraph}</p>
     {/each}
   </div>
