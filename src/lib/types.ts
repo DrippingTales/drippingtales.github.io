@@ -17,9 +17,8 @@ export type Artist = {
   slug: string
 }
 
-/** Frontmatter of an artist page, src/content/artists/<slug>.md */
-export type ArtistPage = {
-  name: string
+/** An artist page, src/content/artists/<slug>.md: its frontmatter plus the slug */
+export type ArtistPage = Artist & {
   genre?: string
   vibe?: string
   performance?: string
@@ -36,6 +35,20 @@ export type Release = {
   date: string
   slug: string
   artist?: string
+}
+
+export type Credit = {
+  name: string
+  link?: string
+}
+
+/** A release page, src/content/music/<slug>.md: its frontmatter plus the slug */
+export type ReleasePage = Release & {
+  storytelling: Record<string, string>
+  tracklist?: string[]
+  social?: SocialLinks
+  artwork_by?: Credit
+  master_by?: Credit
 }
 
 export type MetaInfo = {
