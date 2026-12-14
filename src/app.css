@@ -61,6 +61,10 @@ html.custom-scrollbar::-webkit-scrollbar {
    concentric rings over the pattern (a moiré) get their own layers, moved by transform
    only */
 :root {
+  /* Letter edges split violet and teal, like the glitch: titles and drop caps */
+  --split-shadow:
+    -0.05em 0 hsl(275 75% 60% / 0.75), 0.05em 0 hsl(190 70% 55% / 0.75),
+    0 0 0.6em hsl(275 70% 50% / 0.35);
   --bg-pattern: url("/assets/main/background.svg");
   --bg-glow:
     radial-gradient(40% 35% at 25% 30%, hsl(275 60% 45% / 0.35), transparent),
@@ -136,10 +140,7 @@ html::before {
   letter-spacing: 0.08em;
   line-height: 1.1;
   color: hsl(0 0% 90%);
-  text-shadow:
-    -0.05em 0 hsl(275 75% 60% / 0.75),
-    0.05em 0 hsl(190 70% 55% / 0.75),
-    0 0 0.6em hsl(275 70% 50% / 0.35);
+  text-shadow: var(--split-shadow);
 }
 
 /* A dark plate behind a title, dripping from its bottom edge. Drawn on its own layer, so
@@ -160,6 +161,54 @@ html::before {
   background:
     linear-gradient(#000 0 0) top / 100% calc(100% - 0.4em) no-repeat,
     url("/assets/main/drips.svg") bottom / 3em 0.4em repeat-x;
+}
+
+/* Long texts: a readable column, opening on a drop cap set like the titles */
+.story {
+  max-width: 62ch;
+  margin-inline: auto;
+  line-height: 1.75;
+  text-wrap: pretty;
+
+  > p + p {
+    margin-top: 1em;
+  }
+
+  > p:first-child::first-letter {
+    float: left;
+    margin: 0.08em 0.12em 0 0;
+    font-family: "Geo", "Quicksand", sans-serif;
+    font-size: 3.4em;
+    line-height: 0.8;
+    color: hsl(0 0% 90%);
+    text-shadow: var(--split-shadow);
+  }
+}
+
+/* Facts: small angular labels facing their values across the centre. Capitals are
+   safe here, no label has an "Ö" */
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35em 1em;
+
+  dt {
+    align-self: center;
+    text-align: right;
+    font-family: "Geo", "Quicksand", sans-serif;
+    font-size: 0.8em;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: hsl(275 35% 72%);
+  }
+}
+
+/* A line under a title, in the titles' font but quiet */
+.byline {
+  text-align: center;
+  font-family: "Geo", "Quicksand", sans-serif;
+  letter-spacing: 0.1em;
+  color: hsl(190 30% 70%);
 }
 
 a {

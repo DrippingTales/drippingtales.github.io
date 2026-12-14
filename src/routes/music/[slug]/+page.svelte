@@ -61,22 +61,17 @@
         {data.meta.name}
       </h1>
 
-      <div class="text-center font-bold">
+      <div class="byline">
         {year}
         {#if kind?.byArtist && data.meta.artist}
-          -
-          <span>
-            {kind.label} by
-            {#if data.hasArtistPage}
-              <a class="font-bold" href={resolve("/artists/[slug]", { slug: artistSlug })}>
-                {data.meta.artist}</a
-              >
-            {:else}
-              {data.meta.artist}
-            {/if}
-          </span>
+          · {kind.label} by
+          {#if data.hasArtistPage}
+            <a href={resolve("/artists/[slug]", { slug: artistSlug })}>{data.meta.artist}</a>
+          {:else}
+            {data.meta.artist}
+          {/if}
         {:else if kind}
-          - {kind.label}
+          · {kind.label}
         {/if}
       </div>
     </div>
@@ -87,50 +82,29 @@
       </div>
     {/if}
 
-    <div class="space-y-3 text-center">
+    {#if data.meta.artwork_by || data.meta.master_by}
+      <dl class="facts">
+        {#each [["Artwork", data.meta.artwork_by], ["Master", data.meta.master_by]] as const as [label, credit] (label)}
+          {#if credit}
+            <dt>{label}</dt>
+            <dd>
+              {#if credit.link}
+                <a href={credit.link} target="_blank" rel="external noopener noreferrer">
+                  {credit.name}
+                </a>
+              {:else}
+                {credit.name}
+              {/if}
+            </dd>
+          {/if}
+        {/each}
+      </dl>
+    {/if}
+
+    <div class="story">
       {#each data.meta.storytelling[language.current].split(/[\r\n]+/) as paragraph, _id (_id)}
         <p>{paragraph}</p>
       {/each}
-    </div>
-
-    <div class="flex flex-col text-center">
-      {#if data.meta.artwork_by}
-        <div>
-          {#if data.meta.artwork_by.link}
-            <span>
-              Artwork by <a
-                class="font-bold"
-                href={data.meta.artwork_by.link}
-                target="_blank"
-                rel="external noopener noreferrer"
-              >
-                {data.meta.artwork_by.name}
-              </a>
-            </span>
-          {:else}
-            <span>Artwork by {data.meta.artwork_by.name}</span>
-          {/if}
-        </div>
-      {/if}
-
-      {#if data.meta.master_by}
-        <div>
-          {#if data.meta.master_by.link}
-            <span>
-              Master by <a
-                class="font-bold"
-                href={data.meta.master_by.link}
-                target="_blank"
-                rel="external noopener noreferrer"
-              >
-                {data.meta.master_by.name}
-              </a>
-            </span>
-          {:else}
-            <span>Master by {data.meta.master_by.name}</span>
-          {/if}
-        </div>
-      {/if}
     </div>
   </section>
 </NeighbourPages>

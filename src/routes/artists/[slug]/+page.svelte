@@ -56,27 +56,24 @@
       {/if}
     </div>
 
-    <div>
-      <div class="text-center">
+    {#if data.meta.genre || data.meta.vibe || data.meta.performance}
+      <dl class="facts">
         {#if data.meta.genre}
-          <span class="font-bold">Genre:</span> <span>{data.meta.genre}</span>
+          <dt>Genre</dt>
+          <dd>{data.meta.genre}</dd>
         {/if}
-      </div>
-
-      <div class="text-center">
         {#if data.meta.vibe}
-          <span class="font-bold">Vibe:</span> <span>{data.meta.vibe}</span>
+          <dt>Vibe</dt>
+          <dd>{data.meta.vibe}</dd>
         {/if}
-      </div>
-
-      <div class="text-center">
         {#if data.meta.performance}
-          <span class="font-bold">Performance:</span> <span>{data.meta.performance}</span>
+          <dt>Performance</dt>
+          <dd>{data.meta.performance}</dd>
         {/if}
-      </div>
-    </div>
+      </dl>
+    {/if}
 
-    <div class="space-y-3 text-center">
+    <div class="story">
       {#each data.meta.description[language.current].split(/[\r\n]+/) as paragraph, _id (_id)}
         <p>{paragraph}</p>
       {/each}
