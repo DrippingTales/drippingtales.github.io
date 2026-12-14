@@ -21,7 +21,7 @@ storytelling:
     L’entéléchie n’est pas une conquête, mais l’émergence naturelle de ce qui devait être.
     Et dans ce face-à-face immobile, la nature et la forme ne font plus qu’un,
     accomplies dans une même présence."
-    Sur ce premier EP le talentueux producteur Acröfen consolide son style bien reconaissable, à la fois joueur et étrange. Laissez-vous emporter par ses grooves nonchalants mais puissants et plongez dans une forêt de sonorités délicieusement texturées et d'événements saisissants...
+    Sur ce premier EP le talentueux producteur Acröfen consolide son style bien reconnaissable, à la fois joueur et étrange. Laissez-vous emporter par ses grooves nonchalants mais puissants et plongez dans une forêt de sonorités délicieusement texturées et d'événements saisissants...
 tracklist:
   - Scandmosen
   - Focused on Nature
