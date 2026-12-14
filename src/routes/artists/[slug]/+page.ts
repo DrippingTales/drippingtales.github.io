@@ -1,15 +1,12 @@
 import { error } from "@sveltejs/kit"
+import { loadArtistPage } from "#lib/content.js"
 
 export async function load({ params }) {
-  try {
-    // NOTE: absolute /src/content should be better, but does no work as expected
-    const artist = await import(`./../../../content/artists/${params.slug}.md`)
+  const artist = await loadArtistPage(params.slug)
+  if (!artist) error(404, "Nothing here 🤔")
 
-    return {
-      content: artist.default,
-      meta: { ...artist.frontmatter, slug: params.slug }
-    }
-  } catch {
-    error(404, "Nothing here 🤔")
+  return {
+    content: artist.default,
+    meta: { ...artist.frontmatter, slug: params.slug }
   }
 }

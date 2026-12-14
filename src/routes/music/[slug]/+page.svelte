@@ -4,11 +4,13 @@
   import SocialLinks from "#lib/components/social-links.svelte"
   import SeoTags from "#lib/components/seo-tags.svelte"
   import { getLanguage } from "#lib/languages.js"
+  import { describeReleaseKind } from "#lib/releases.js"
   import { slugifyArtistName } from "#lib/utils.js"
 
   let { data } = $props()
   let imageUrl = $derived(`/assets/music/${data.meta.slug}.avif`)
   let artistSlug = $derived(slugifyArtistName(data.meta.artist ?? ""))
+  let kind = $derived(describeReleaseKind(data.meta.kind))
 
   const language = getLanguage()
 
@@ -40,20 +42,21 @@
     </hgroup>
 
     <div class="text-center font-bold">
-      {data.meta.date.toString().slice(0, 4)} -
-      {#if data.meta.kind.toLowerCase() === "ep" || data.meta.kind.toLowerCase() === "album"}
+      {data.meta.date.toString().slice(0, 4)}
+      {#if kind?.byArtist && data.meta.artist}
+        -
         <span>
-          {#if data.routeDisponible}
-            {data.meta.kind} by
+          {kind.label} by
+          {#if data.hasArtistPage}
             <a class="font-bold" href={resolve("/artists/[slug]", { slug: artistSlug })}>
               {data.meta.artist}</a
             >
           {:else}
-            {data.meta.kind} by {data.meta.artist}
+            {data.meta.artist}
           {/if}
         </span>
-      {:else}
-        {data.meta.kind}
+      {:else if kind}
+        - {kind.label}
       {/if}
     </div>
   </div>

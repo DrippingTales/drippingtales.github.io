@@ -1,7 +1,7 @@
 ---
 name: Pursuit of Inner Peace
 artist: Luyana
-kind: EP
+kind: ep
 date: 2025-01-30
 storytelling:
   en: |

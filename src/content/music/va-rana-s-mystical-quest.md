@@ -1,7 +1,7 @@
 ---
 name: Rana's Mystical Quest
 artist: Various artists
-kind: Compilation
+kind: compilation
 date: 2022-01-11
 storytelling:
   en: |

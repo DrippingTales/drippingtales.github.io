@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Release } from "#lib/types.js"
   import Image from "#lib/components/image.svelte"
+  import { describeReleaseKind } from "#lib/releases.js"
 
   type Props = {
     release: Release
@@ -10,6 +11,7 @@
 
   let props: Props = $props()
   let imageUrl = $derived(`/assets/releases/${props.release.slug}.avif`)
+  let kind = $derived(describeReleaseKind(props.release.kind))
 </script>
 
 <div
@@ -28,10 +30,10 @@
   <div class="border-t-1 border-gray-700 py-4">
     <div class="text-center text-xl font-bold">{props.release.name}</div>
     <div class="flex flex-row flex-wrap justify-center space-y-2 space-x-2">
-      {#if props.release.kind.toLowerCase() === "album" || props.release.kind.toLowerCase() === "ep"}
-        <span>{props.release.kind} by {props.release.artist}</span>
-      {:else if props.release.kind.toLowerCase() === "compilation"}
-        <span>Compilation</span>
+      {#if kind?.byArtist && props.release.artist}
+        <span>{kind.label} by {props.release.artist}</span>
+      {:else if kind}
+        <span>{kind.label}</span>
       {/if}
     </div>
   </div>

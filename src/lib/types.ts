@@ -17,9 +17,22 @@ export type Artist = {
   slug: string
 }
 
+/** Frontmatter of an artist page, src/content/artists/<slug>.md */
+export type ArtistPage = {
+  name: string
+  genre?: string
+  vibe?: string
+  performance?: string
+  social?: SocialLinks
+  description: Record<string, string>
+}
+
+/** `kind` in a release's frontmatter, lowercase; labels in #lib/releases.ts */
+export type ReleaseKind = "ep" | "album" | "compilation"
+
 export type Release = {
   name: string
-  kind: string
+  kind: ReleaseKind
   date: string
   slug: string
   artist?: string

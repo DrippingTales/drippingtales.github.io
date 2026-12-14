@@ -1,7 +1,7 @@
 ---
 name: Rhizoma
 artist: Various artists
-kind: Compilation
+kind: compilation
 date: 2024-02-28
 storytelling:
   en: |
