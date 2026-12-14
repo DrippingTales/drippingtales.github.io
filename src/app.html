@@ -59,6 +59,22 @@
           (mode !== "off" && !matchMedia("(prefers-reduced-motion: reduce)").matches)
         document.documentElement.setAttribute("data-fx", on ? "on" : "off")
       })()
+      // The page scrollbar is drawn by page-scrollbar.svelte: hide the native one before
+      // first paint, so it does not flash on load. If the app fails to start before the
+      // component mounts (script error, failed chunk import), give the native one back
+      ;(function () {
+        var root = document.documentElement
+        root.classList.add("custom-scrollbar")
+        function restore(event) {
+          if (root.hasAttribute("data-scrollbar")) return
+          // Ignore failed images, stylesheets, fonts: only scripts break the app
+          var target = event && event.target
+          if (target && target !== window && !(target instanceof HTMLScriptElement)) return
+          root.classList.remove("custom-scrollbar")
+        }
+        addEventListener("error", restore, true)
+        addEventListener("unhandledrejection", restore)
+      })()
     </script>
     %sveltekit.head%
   </head>

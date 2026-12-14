@@ -1,6 +1,7 @@
 <script lang="ts">
   import Header from "#lib/components/header.svelte"
   import Footer from "#lib/components/footer.svelte"
+  import PageScrollbar from "#lib/components/page-scrollbar.svelte"
   import PageTransition from "./transition.svelte"
 
   import "../app.css"
@@ -19,6 +20,8 @@
 
   <Footer />
 </div>
+
+<PageScrollbar />
 
 <style>
   .layout {
