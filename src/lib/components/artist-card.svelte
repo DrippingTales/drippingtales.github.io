@@ -13,7 +13,7 @@
 </script>
 
 <div class="relative select-none">
-  <div class="w-full overflow-hidden rounded-md border-1 border-gray-700 bg-black/70">
+  <div class="relative w-full overflow-hidden rounded-md border-1 border-gray-700 bg-black/70">
     <Image
       class="aspect-square w-100 border-gray-700"
       src={imageUrl}
@@ -23,7 +23,7 @@
       fetchpriority={props.priority ? "high" : undefined}
     />
     <div
-      class="absolute right-6 bottom-6 bg-black/80 px-2 py-1 text-center text-3xl font-bold text-gray-300"
+      class="title plate absolute! inset-x-0 bottom-6 w-auto! pr-[calc(1.5rem+0.6em)]! text-right text-3xl [--plate-opacity:0.5]"
     >
       {props.artist.name}
     </div>

@@ -129,8 +129,37 @@ html::before {
   }
 }
 
-h1 {
-  font-family: "Quicksand", sans-serif;
+/* Titles: angular letters, their edges split violet and teal like the glitch. Not in
+   capitals: Geo's "Ö" has no dots */
+.title {
+  font-family: "Geo", "Quicksand", sans-serif;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  color: hsl(0 0% 90%);
+  text-shadow:
+    -0.05em 0 hsl(275 75% 60% / 0.75),
+    0.05em 0 hsl(190 70% 55% / 0.75),
+    0 0 0.6em hsl(275 70% 50% / 0.35);
+}
+
+/* A dark plate behind a title, dripping from its bottom edge. Drawn on its own layer, so
+   --plate-opacity can lighten it without lightening the text */
+.plate {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  padding: 0.2em 0.6em 0.55em;
+}
+
+.plate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: var(--plate-opacity, 0.8);
+  background:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 0.4em) no-repeat,
+    url("/assets/main/drips.svg") bottom / 3em 0.4em repeat-x;
 }
 
 a {

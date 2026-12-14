@@ -45,11 +45,9 @@
         />
       </div>
 
-      <hgroup class="relative z-1">
-        <div class="mx-auto -mt-6 w-fit bg-black/80 px-2 py-1 text-center text-3xl">
-          {data.meta.name}
-        </div>
-      </hgroup>
+      <h1 class="title plate relative z-1 mx-auto -mt-6 text-center text-3xl">
+        {data.meta.name}
+      </h1>
     </div>
 
     <div>

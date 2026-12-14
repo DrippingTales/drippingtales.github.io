@@ -32,9 +32,7 @@
     />
   </div>
   <div class="mx-auto space-y-4">
-    <hgroup>
-      <div class="mx-auto w-fit bg-black/80 px-2 py-1 text-center text-3xl">Latest releases</div>
-    </hgroup>
+    <h2 class="title plate mx-auto text-center text-3xl">Latest releases</h2>
 
     <div
       class="mx-auto grid size-fit grid-flow-row grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
@@ -50,9 +48,7 @@
   </div>
 
   <div class="space-y-4">
-    <hgroup>
-      <div class="mx-auto w-fit bg-black/80 px-2 py-1 text-center text-3xl">About</div>
-    </hgroup>
+    <h2 class="title plate mx-auto text-center text-3xl">About</h2>
 
     {#if language.current === "fr"}
       <p class="text-center">

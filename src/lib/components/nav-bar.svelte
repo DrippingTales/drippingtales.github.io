@@ -23,6 +23,11 @@
 </div>
 
 <style>
+  nav {
+    font-family: "Geo", "Quicksand", sans-serif;
+    letter-spacing: 0.08em;
+  }
+
   /* Same size as the links, so the dots share their baseline and sit mid x-height */
   a,
   .separator {
