@@ -3,8 +3,8 @@
   import NavBar from "#lib/components/nav-bar.svelte"
 </script>
 
-<header class="fade-in sticky top-0 z-50 flex flex-col shadow-xl shadow-black">
-  <div class="overflow-hidden border-gray-700 bg-black/80">
+<header class="fade-in sticky top-0 z-50 flex flex-col shadow-lg shadow-black/50">
+  <div class="overflow-hidden border-gray-700 bg-black">
     <Banner />
   </div>
 
