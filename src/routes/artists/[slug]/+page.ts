@@ -1,5 +1,6 @@
 import { error } from "@sveltejs/kit"
 import { loadArtistPage } from "#lib/content.js"
+import type { ArtistPage } from "#lib/types.js"
 
 export async function load({ params }) {
   const artist = await loadArtistPage(params.slug)
@@ -7,6 +8,6 @@ export async function load({ params }) {
 
   return {
     content: artist.default,
-    meta: { ...artist.frontmatter, slug: params.slug }
+    meta: { ...artist.frontmatter, slug: params.slug } satisfies ArtistPage
   }
 }

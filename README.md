@@ -27,7 +27,7 @@ mise run check
 mise run build
 ```
 
-Format the code with `mise exec -- bun fmt` (configured by `.prettierrc`; editors can use the Prettier extension with the same config).
+Format the code with `mise exec -- bun fmt` (configured by `.prettierrc`).
 
 The local pre-commit hook runs `mise run pre-commit`, which runs the lint,
 check and build tasks. Install or refresh it after cloning with:

@@ -11,9 +11,10 @@
   let imageUrl = $derived(`/assets/music/${data.meta.slug}.avif`)
   let artistSlug = $derived(slugifyArtistName(data.meta.artist ?? ""))
   let kind = $derived(describeReleaseKind(data.meta.kind))
+  let year = $derived(data.meta.date.slice(0, 4))
 
   let seoTags = $derived({
-    title: `Release: ${data.meta.name} (${data.meta.date.slice(0, 4)})`,
+    title: `Release: ${data.meta.name} (${year})`,
     description: data.meta.storytelling.en,
     keywords: [data.meta.name, "dripping tales", "release"],
     url: `/music/${data.meta.slug}`,
@@ -40,7 +41,7 @@
     </hgroup>
 
     <div class="text-center font-bold">
-      {data.meta.date.toString().slice(0, 4)}
+      {year}
       {#if kind?.byArtist && data.meta.artist}
         -
         <span>

@@ -9,7 +9,7 @@
   </div>
 
   <div class="border-t-1 border-b-1 border-gray-700 bg-black/90 text-gray-400">
-    <div class="mx-2 mx-auto max-w-4xl text-center">
+    <div class="mx-auto max-w-4xl text-center">
       <NavBar />
     </div>
   </div>

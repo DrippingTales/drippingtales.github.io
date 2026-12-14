@@ -10,7 +10,7 @@
   }
 
   let props: Props = $props()
-  let imageUrl = $derived(`/assets/releases/${props.release.slug}.avif`)
+  let imageUrl = $derived(`/assets/music/${props.release.slug}.avif`)
   let kind = $derived(describeReleaseKind(props.release.kind))
 </script>
 
@@ -29,7 +29,7 @@
   </div>
   <div class="border-t-1 border-gray-700 py-4">
     <div class="text-center text-xl font-bold">{props.release.name}</div>
-    <div class="flex flex-row flex-wrap justify-center space-y-2 space-x-2">
+    <div class="flex flex-row flex-wrap justify-center">
       {#if kind?.byArtist && props.release.artist}
         <span>{kind.label} by {props.release.artist}</span>
       {:else if kind}

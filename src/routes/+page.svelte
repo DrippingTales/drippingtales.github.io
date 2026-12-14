@@ -15,7 +15,6 @@
   }
 
   let { data } = $props()
-  let lastReleases = $derived(data.releases.slice(0, 3))
 </script>
 
 <svelte:head>
@@ -40,7 +39,7 @@
     <div
       class="mx-auto grid size-fit grid-flow-row grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
     >
-      {#each lastReleases as release, index (release.slug)}
+      {#each data.releases as release, index (release.slug)}
         <a class="size-fit" href={resolve("/music/[slug]", { slug: release.slug })}>
           <div class="h-full w-full">
             <ReleaseCard {release} priority={index === 0} glitchOnHover />

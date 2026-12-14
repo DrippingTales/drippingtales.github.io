@@ -28,12 +28,10 @@
     { eager: true, import: "default", query: "?url" }
   )
 
-  // Extract filename from src path (e.g., "/assets/posts/image.avif" -> "image.avif")
-  const filename = $derived(src.split("/").pop() ?? "")
-
-  // Find matching image module
-  const matchingPath = $derived(Object.keys(imageModules).find((path) => path.endsWith(filename)))
-  const image = $derived(matchingPath ? imageModules[matchingPath] : src)
+  // static/assets/<dir> links to src/content/<dir>/assets: use the bundled, hashed copy
+  const image = $derived(
+    imageModules[src.replace(/^\/assets\/([^/]+)\//, "/src/content/$1/assets/")] ?? src
+  )
 
   const HOVER_QUERY = "(any-hover: hover) and (any-pointer: fine)"
 

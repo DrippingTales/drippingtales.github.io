@@ -5,7 +5,7 @@
 </script>
 
 <div class="select-none">
-  <nav class="align-center mx-auto flex max-w-5xl flex-col justify-between sm:py-1">
+  <nav class="mx-auto flex max-w-5xl flex-col justify-between sm:py-1">
     <div class="flex flex-row items-baseline justify-center space-x-2 sm:space-x-3">
       <a href={resolve("/")} class={[page.url.pathname === "/" && "active"]}>
         <span use:glitch>home</span>
