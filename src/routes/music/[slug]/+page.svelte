@@ -72,42 +72,46 @@
   </div>
 
   <div class="flex flex-col text-center">
-    <div>
-      {#if data.meta.artwork_by.link}
-        <span>
-          Artwork by <a
-            class="font-bold"
-            href={data.meta.artwork_by.link}
-            target="_blank"
-            rel="external noopener noreferrer"
-          >
-            {data.meta.artwork_by.name}
-          </a>
-        </span>
-      {:else}
-        <span>Artwork by {data.meta.artwork_by.name}</span>
-      {/if}
-    </div>
+    {#if data.meta.artwork_by}
+      <div>
+        {#if data.meta.artwork_by.link}
+          <span>
+            Artwork by <a
+              class="font-bold"
+              href={data.meta.artwork_by.link}
+              target="_blank"
+              rel="external noopener noreferrer"
+            >
+              {data.meta.artwork_by.name}
+            </a>
+          </span>
+        {:else}
+          <span>Artwork by {data.meta.artwork_by.name}</span>
+        {/if}
+      </div>
+    {/if}
 
-    <div>
-      {#if data.meta.master_by.link}
-        <span>
-          Master by <a
-            class="font-bold"
-            href={data.meta.master_by.link}
-            target="_blank"
-            rel="external noopener noreferrer"
-          >
-            {data.meta.master_by.name}
-          </a>
-        </span>
-      {:else}
-        <span>Master by {data.meta.master_by.name}</span>
-      {/if}
-    </div>
+    {#if data.meta.master_by}
+      <div>
+        {#if data.meta.master_by.link}
+          <span>
+            Master by <a
+              class="font-bold"
+              href={data.meta.master_by.link}
+              target="_blank"
+              rel="external noopener noreferrer"
+            >
+              {data.meta.master_by.name}
+            </a>
+          </span>
+        {:else}
+          <span>Master by {data.meta.master_by.name}</span>
+        {/if}
+      </div>
+    {/if}
   </div>
 
-  {#if data.meta.social.soundcloud_embed}
+  {#if data.meta.social?.soundcloud_embed}
     <div class="select-none">
       <iframe
         title="{data.meta.name} on SoundCloud"
