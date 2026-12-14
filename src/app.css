@@ -68,11 +68,11 @@ html.custom-scrollbar::-webkit-scrollbar {
     0 0 0.6em hsl(275 70% 50% / 0.35);
   --bg-pattern: url("/assets/main/background.svg");
   /* At the pattern's 10px step: crossing its grid, they draw rosettes */
-  --bg-ring-stops: rgb(5 5 5 / 0.6) 0 3px, transparent 3px 10px;
+  --bg-ring-stops: rgb(9 17 22 / 0.6) 0 3px, transparent 3px 10px;
   --bg-glow:
-    radial-gradient(40% 35% at 25% 30%, hsl(275 60% 45% / 0.35), transparent),
-    radial-gradient(35% 40% at 75% 65%, hsl(207 45% 45% / 0.3), transparent),
-    radial-gradient(30% 30% at 60% 20%, hsl(23 80% 45% / 0.2), transparent);
+    radial-gradient(40% 35% at 25% 30%, hsl(205 40% 40% / 0.35), transparent),
+    radial-gradient(35% 40% at 75% 65%, hsl(165 30% 35% / 0.3), transparent),
+    radial-gradient(30% 30% at 60% 20%, hsl(25 55% 40% / 0.2), transparent);
 }
 
 /* Spans the whole page; clips the drifting layers, which overhang it */
