@@ -2,7 +2,7 @@
   import type { SocialLinks } from "#lib/types.js"
 
   type Icon = {
-    key: Exclude<keyof SocialLinks, "soundcloud_embed">
+    key: keyof SocialLinks
     label: string
     color: string
     viewBox: string

@@ -7,7 +7,6 @@ export type SocialLinks = {
   facebook?: string
   instagram?: string
   soundcloud?: string
-  soundcloud_embed?: string
   spotify?: string
   youtube?: string
 }
