@@ -69,7 +69,7 @@
       </p>
       <p class="text-center">
         Avant tout, Dripping Tales se veut un espace de partage et de respect, où amitié et
-        ouverture les sont maîtres-mots.
+        ouverture en sont les maîtres-mots.
       </p>
     {:else}
       <p class="text-center">
@@ -83,7 +83,7 @@
         people to connect and share unique experiences of music and enjoyment.
       </p>
       <p class="text-center">
-        Above all, Dripping Tales seeks to be a space sharing, and respect, where friendship and
+        Above all, Dripping Tales seeks to be a space of sharing and respect, where friendship and
         openness are the guiding principles.
       </p>
     {/if}
