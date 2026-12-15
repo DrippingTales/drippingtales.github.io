@@ -1,8 +1,11 @@
+import { redirect } from "@sveltejs/kit"
 import { listReleases } from "#lib/server/content.js"
-import { neighbours } from "#lib/utils.js"
 
-// The release order needs every release date, only read at build time
+// Nothing links here any more, so the crawler would not find these
+export function entries() {
+  return listReleases().map(({ slug }) => ({ slug }))
+}
+
 export function load({ params }) {
-  const releases = listReleases().map(({ slug, name }) => ({ slug, name }))
-  return neighbours(releases, params.slug)
+  redirect(308, `/releases/${params.slug}`)
 }

@@ -19,7 +19,7 @@
     title: `Release: ${data.meta.name} (${year})`,
     description: data.meta.storytelling.en,
     keywords: [data.meta.name, "dripping tales", "release"],
-    url: `/music/${data.meta.slug}`,
+    url: `/releases/${data.meta.slug}`,
     image: imageUrl
   })
 </script>
@@ -28,12 +28,12 @@
   <SeoTags {...seoTags} />
 </svelte:head>
 
-<NeighbourPages route="/music/[slug]" previous={data.previous.slug} next={data.next.slug}>
+<NeighbourPages route="/releases/[slug]" previous={data.previous.slug} next={data.next.slug}>
   <section class="flex flex-col space-y-8">
     <div class="space-y-4">
       <div class="flex items-center justify-center sm:gap-6">
         <NeighbourArrow
-          route="/music/[slug]"
+          route="/releases/[slug]"
           slug={data.previous.slug}
           direction="previous"
           label="Previous release: {data.previous.name}"
@@ -50,7 +50,7 @@
           />
         </div>
         <NeighbourArrow
-          route="/music/[slug]"
+          route="/releases/[slug]"
           slug={data.next.slug}
           direction="next"
           label="Next release: {data.next.name}"

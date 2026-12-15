@@ -15,7 +15,10 @@
         <span use:glitch>artists</span>
       </a>
       <span class="separator" aria-hidden="true">·</span>
-      <a href={resolve("/music")} class={[page.url.pathname.startsWith("/music") && "active"]}>
+      <a
+        href={resolve("/releases")}
+        class={[page.url.pathname.startsWith("/releases") && "active"]}
+      >
         <span use:glitch>music</span>
       </a>
     </div>

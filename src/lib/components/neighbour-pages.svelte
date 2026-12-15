@@ -10,7 +10,7 @@
   import { fx } from "#lib/fx/preferences.svelte.js"
 
   type Props = {
-    route: "/artists/[slug]" | "/music/[slug]"
+    route: "/artists/[slug]" | "/releases/[slug]"
     /** Slugs of the pages around this one */
     previous: string
     next: string

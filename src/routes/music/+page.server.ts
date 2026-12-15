@@ -1,5 +1,6 @@
-import { listReleases } from "#lib/server/content.js"
+import { redirect } from "@sveltejs/kit"
 
+// Old address, kept for shared links: prerendered as a page that redirects
 export function load() {
-  return { releases: listReleases() }
+  redirect(308, "/releases")
 }

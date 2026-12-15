@@ -2,7 +2,7 @@
   import { resolve } from "$app/paths"
 
   type Props = {
-    route: "/artists/[slug]" | "/music/[slug]"
+    route: "/artists/[slug]" | "/releases/[slug]"
     slug: string
     direction: "previous" | "next"
     label: string

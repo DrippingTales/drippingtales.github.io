@@ -10,7 +10,7 @@
     title: `Music ~ ${config.title}`,
     description: "Music from Dripping Tales Records.",
     keywords: ["dripping tales", "music"],
-    url: "/music",
+    url: "/releases",
     image: "/assets/main/logo-plain.avif"
   }
 </script>
@@ -23,7 +23,7 @@
   <h1 class="title chapter mx-auto text-3xl select-none">Music</h1>
   <div class="mx-auto grid size-fit grid-flow-row grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {#each data.releases as release, index (release.slug)}
-      <a class="size-fit" href={resolve("/music/[slug]", { slug: release.slug })}>
+      <a class="size-fit" href={resolve("/releases/[slug]", { slug: release.slug })}>
         <div class="h-full w-full">
           <ReleaseCard {release} priority={index === 0} />
         </div>
