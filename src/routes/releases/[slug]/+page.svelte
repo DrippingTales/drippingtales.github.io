@@ -1,5 +1,6 @@
 <script lang="ts">
   import Image from "#lib/components/image.svelte"
+  import Melting from "#lib/components/melting.svelte"
   import { resolve } from "$app/paths"
   import SocialLinks from "#lib/components/social-links.svelte"
   import SeoTags from "#lib/components/seo-tags.svelte"
@@ -30,7 +31,7 @@
 
 <NeighbourPages route="/releases/[slug]" previous={data.previous.slug} next={data.next.slug}>
   <section class="flex flex-col space-y-8">
-    <div class="space-y-4">
+    <div>
       <div class="flex items-center justify-center sm:gap-6">
         <NeighbourArrow
           route="/releases/[slug]"
@@ -38,16 +39,9 @@
           direction="previous"
           label="Previous release: {data.previous.name}"
         />
-        <div
-          class="aspect-square max-w-128 min-w-0 flex-1 rounded-md border-1 border-gray-700 bg-black/70 select-none"
-        >
-          <Image
-            class="w-128 rounded-md"
-            src={imageUrl}
-            alt=""
-            loading="eager"
-            fetchpriority="high"
-          />
+        <div class="painting aspect-square max-w-128 min-w-0 flex-1 select-none">
+          <Image class="w-128" src={imageUrl} alt="" loading="eager" fetchpriority="high" />
+          <Melting src={imageUrl} seed={data.meta.slug} />
         </div>
         <NeighbourArrow
           route="/releases/[slug]"
@@ -57,11 +51,11 @@
         />
       </div>
 
-      <h1 class="title plate mx-auto text-center text-4xl sm:text-5xl">
+      <h1 class="title chapter mx-auto mt-6 text-4xl sm:mt-8 sm:text-5xl">
         {data.meta.name}
       </h1>
 
-      <div class="byline">
+      <div class="byline mt-2">
         {year}
         {#if kind?.byArtist && data.meta.artist}
           · {kind.label} by
@@ -76,13 +70,13 @@
           · {kind.label}
         {/if}
       </div>
-    </div>
 
-    {#if data.meta.social}
-      <div>
-        <SocialLinks {...data.meta.social} />
-      </div>
-    {/if}
+      {#if data.meta.social}
+        <div class="mt-4 sm:mt-6">
+          <SocialLinks {...data.meta.social} />
+        </div>
+      {/if}
+    </div>
 
     {#if data.meta.artwork_by || data.meta.master_by}
       <dl class="facts">

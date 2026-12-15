@@ -1,3 +1,19 @@
+<script lang="ts" module>
+  // Glob import all content images
+  const imageModules = import.meta.glob<string>(
+    "/src/content/**/assets/*.{avif,gif,heif,jpeg,jpg,png,tiff,webp,svg}",
+    { eager: true, import: "default", query: "?url" }
+  )
+
+  // Switched off for now: set to true to glitch images again
+  const GLITCH_ENABLED = false
+
+  /** static/assets/<dir> links to src/content/<dir>/assets: the bundled, hashed copy */
+  export function resolveImage(src: string) {
+    return imageModules[src.replace(/^\/assets\/([^/]+)\//, "/src/content/$1/assets/")] ?? src
+  }
+</script>
+
 <script lang="ts">
   import { playGlitch, warmUpGlitch } from "#lib/fx/glitch.js"
   import type { GlitchPace } from "#lib/fx/glitch-renderer.js"
@@ -16,22 +32,14 @@
     src,
     alt,
     class: clazz,
-    glitch = true,
+    glitch: glitchWanted = true,
     glitchOnHover = false,
     loading = "lazy",
     fetchpriority
   }: Props = $props()
 
-  // Glob import all content images
-  const imageModules = import.meta.glob<string>(
-    "/src/content/**/assets/*.{avif,gif,heif,jpeg,jpg,png,tiff,webp,svg}",
-    { eager: true, import: "default", query: "?url" }
-  )
-
-  // static/assets/<dir> links to src/content/<dir>/assets: use the bundled, hashed copy
-  const image = $derived(
-    imageModules[src.replace(/^\/assets\/([^/]+)\//, "/src/content/$1/assets/")] ?? src
-  )
+  const image = $derived(resolveImage(src))
+  const glitch = $derived(GLITCH_ENABLED && glitchWanted)
 
   const HOVER_QUERY = "(any-hover: hover) and (any-pointer: fine)"
 

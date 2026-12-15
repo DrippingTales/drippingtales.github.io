@@ -176,12 +176,11 @@ html.custom-scrollbar::-webkit-scrollbar {
   text-shadow: var(--split-shadow);
 }
 
-/* Who tells them: the same letters, unbroken and unsplit, in spaced capitals */
+/* Who tells them: their own letters, unbroken and unsplit */
 .artist-name {
   font-family: var(--font-name);
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   text-shadow: none;
 }
 
@@ -205,8 +204,64 @@ html.custom-scrollbar::-webkit-scrollbar {
     url("/assets/main/drips.svg") bottom / 3em 0.4em repeat-x;
 }
 
-/* Section titles, set as a chapter's: between two roots fading into the dark, each
-   ending on a seed */
+/*
+ * A painting frame, mitred at the corners. Each bar is drawn whole, the top and bottom
+ * ones as the box's background, the sides over them, cut at the mitres: pieces laid
+ * edge to edge would leave seams between them. The pattern repeats a whole number of
+ * times along each bar, and mirrors itself, so it meets at the mitres of a square frame.
+ * Lit from above, and darkened to sit in the page's dark.
+ */
+.painting {
+  --frame: 24px;
+  /* Across a bar, from its outer edge to the image: two beads around a patterned hollow */
+  --moulding:
+    #040a0e 0%, #1a2a36 6%, #5f87a8 15%, #22364a 24%, #0a141b 30% 70%, #34506a 73%, #72a2ca 78%,
+    #284052 84%, #14232e 92%, #34506a 100%;
+  position: relative;
+  border: var(--frame) solid transparent;
+  background:
+    linear-gradient(rgb(0 0 0 / 0.38) 0 0) top / 100% var(--frame) no-repeat,
+    url("/assets/main/frame-top.svg") top left / var(--frame) var(--frame) round no-repeat,
+    linear-gradient(to bottom, var(--moulding)) top / 100% var(--frame) no-repeat,
+    linear-gradient(rgb(0 0 0 / 0.6) 0 0) bottom / 100% var(--frame) no-repeat,
+    url("/assets/main/frame-bottom.svg") bottom left / var(--frame) var(--frame) round no-repeat,
+    linear-gradient(to top, var(--moulding)) bottom / 100% var(--frame) no-repeat,
+    #0a141b;
+  background-origin: border-box;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.7),
+    0 18px 40px -12px rgb(0 0 0 / 0.85);
+}
+
+.painting::before,
+.painting::after {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--frame));
+  bottom: calc(-1 * var(--frame));
+  width: var(--frame);
+  pointer-events: none;
+}
+
+.painting::before {
+  left: calc(-1 * var(--frame));
+  background:
+    linear-gradient(rgb(0 0 0 / 0.42) 0 0),
+    url("/assets/main/frame-left.svg") top left / var(--frame) var(--frame) no-repeat round,
+    linear-gradient(to right, var(--moulding));
+  clip-path: polygon(0 0, 100% var(--frame), 100% calc(100% - var(--frame)), 0 100%);
+}
+
+.painting::after {
+  right: calc(-1 * var(--frame));
+  background:
+    linear-gradient(rgb(0 0 0 / 0.52) 0 0),
+    url("/assets/main/frame-right.svg") top left / var(--frame) var(--frame) no-repeat round,
+    linear-gradient(to left, var(--moulding));
+  clip-path: polygon(0 var(--frame), 100% 0, 100% 100%, 0 calc(100% - var(--frame)));
+}
+
+/* Section titles, set as a chapter's: between two roots fading into the dark */
 .chapter {
   display: flex;
   align-items: center;
@@ -218,21 +273,16 @@ html.custom-scrollbar::-webkit-scrollbar {
   &::after {
     content: "";
     flex: 1;
-    height: 0.4em;
-    background:
-      linear-gradient(var(--banner-forest) 0 0) center / 100% 1px no-repeat,
-      radial-gradient(circle, var(--banner-ember) 0 0.15em, transparent 0.17em) var(--seed) / 0.4em
-        0.4em no-repeat;
+    /* A border, not a 1px background: Firefox can snap that away at fractional positions */
+    border-top: 1px solid var(--banner-forest);
     opacity: 0.7;
   }
 
   &::before {
-    --seed: right;
     mask-image: linear-gradient(to right, transparent, black 60%);
   }
 
   &::after {
-    --seed: left;
     mask-image: linear-gradient(to left, transparent, black 60%);
   }
 }
@@ -266,13 +316,24 @@ html.custom-scrollbar::-webkit-scrollbar {
   }
 }
 
-/* A line under a title, in small capitals */
+/* A line under a title, the year and kind quiet beside who made it */
 .byline {
   text-align: center;
-  font-family: var(--font-label);
-  font-weight: 500;
+  /* Not small capitals: "by" stays lower case */
+  font-family: var(--font-body);
   letter-spacing: 0.05em;
-  color: hsl(190 30% 70%);
+  color: var(--secondary-color);
+
+  /* Who made it stands out from the year and kind */
+  .artist-name {
+    letter-spacing: inherit;
+    color: hsl(190 30% 70%);
+    text-decoration-color: currentColor;
+
+    &:hover {
+      color: white;
+    }
+  }
 }
 
 a {
