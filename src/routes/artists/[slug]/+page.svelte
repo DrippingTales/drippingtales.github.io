@@ -26,7 +26,7 @@
 <NeighbourPages route="/artists/[slug]" previous={data.previous.slug} next={data.next.slug}>
   <section class="flex flex-col space-y-8">
     <div>
-      <div class="flex items-center justify-center sm:gap-6">
+      <div class="flex items-center justify-center">
         <NeighbourArrow
           route="/artists/[slug]"
           slug={data.previous.slug}
