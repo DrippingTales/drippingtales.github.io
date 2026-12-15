@@ -45,7 +45,7 @@
         />
       </div>
 
-      <h1 class="title plate relative z-1 mx-auto -mt-6 text-center text-3xl">
+      <h1 class="title artist-name plate relative z-1 mx-auto -mt-6 text-center text-3xl">
         {data.meta.name}
       </h1>
     </div>
@@ -73,7 +73,7 @@
       </dl>
     {/if}
 
-    <div class="story">
+    <div class="story text-center">
       {#each data.meta.description[language.current].split(/[\r\n]+/) as paragraph, _id (_id)}
         <p>{paragraph}</p>
       {/each}

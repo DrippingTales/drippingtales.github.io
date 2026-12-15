@@ -23,7 +23,7 @@
 
 <div class="flex min-h-full flex-col justify-center space-y-7">
   <div class="space-y-4">
-    <h2 class="title plate mx-auto text-center text-3xl">About us</h2>
+    <h2 class="title chapter mx-auto text-3xl">About us</h2>
 
     <div>
       <SocialLinks
@@ -35,7 +35,7 @@
       />
     </div>
 
-    <div class="story">
+    <div class="story text-center">
       {#if language.current === "fr"}
         <p>
           Dripping Tales Records est un collectif d'amis passionnés par les univers sombres et
@@ -72,7 +72,7 @@
   </div>
 
   <div class="mx-auto space-y-4">
-    <h2 class="title plate mx-auto text-center text-3xl">Latest releases</h2>
+    <h2 class="title chapter mx-auto text-3xl">Latest releases</h2>
 
     <div
       class="mx-auto grid size-fit grid-flow-row grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"

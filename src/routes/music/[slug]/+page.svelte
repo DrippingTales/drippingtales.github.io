@@ -57,7 +57,7 @@
         />
       </div>
 
-      <h1 class="title plate mx-auto text-center text-3xl">
+      <h1 class="title plate mx-auto text-center text-4xl sm:text-5xl">
         {data.meta.name}
       </h1>
 
@@ -66,9 +66,11 @@
         {#if kind?.byArtist && data.meta.artist}
           · {kind.label} by
           {#if data.hasArtistPage}
-            <a href={resolve("/artists/[slug]", { slug: artistSlug })}>{data.meta.artist}</a>
+            <a class="artist-name" href={resolve("/artists/[slug]", { slug: artistSlug })}
+              >{data.meta.artist}</a
+            >
           {:else}
-            {data.meta.artist}
+            <span class="artist-name">{data.meta.artist}</span>
           {/if}
         {:else if kind}
           · {kind.label}
@@ -101,7 +103,7 @@
       </dl>
     {/if}
 
-    <div class="story">
+    <div class="story text-center">
       {#each data.meta.storytelling[language.current].split(/[\r\n]+/) as paragraph, _id (_id)}
         <p>{paragraph}</p>
       {/each}

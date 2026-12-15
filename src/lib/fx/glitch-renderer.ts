@@ -142,7 +142,7 @@ type Uniforms = Record<
 export type GlitchPace = "classic" | "fast"
 
 const DURATIONS: Record<GlitchPace, { min: number; spread: number }> = {
-  classic: { min: 600, spread: 250 },
+  classic: { min: 300, spread: 125 },
   fast: { min: 180, spread: 60 }
 }
 

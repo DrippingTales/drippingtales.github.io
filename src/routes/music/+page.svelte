@@ -20,12 +20,12 @@
 </svelte:head>
 
 <section class="space-y-2 sm:space-y-4">
-  <h1 class="title plate mx-auto text-center text-3xl select-none">Music</h1>
+  <h1 class="title chapter mx-auto text-3xl select-none">Music</h1>
   <div class="mx-auto grid size-fit grid-flow-row grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {#each data.releases as release, index (release.slug)}
       <a class="size-fit" href={resolve("/music/[slug]", { slug: release.slug })}>
         <div class="h-full w-full">
-          <ReleaseCard {release} priority={index === 0} glitchOnHover />
+          <ReleaseCard {release} priority={index === 0} />
         </div>
       </a>
     {/each}

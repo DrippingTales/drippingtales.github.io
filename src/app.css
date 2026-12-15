@@ -5,7 +5,13 @@
 :root {
   --secondary-color: #8f8e8e;
   --background-color: #0f0f0f;
-  --text-1: var(--gray-3);
+  --text-1: hsl(40 12% 74%);
+  /* Bone, for titles: old paper lit by a flame */
+  --bone: hsl(42 30% 86%);
+  --font-tale: "Grenze Gotisch", "Alegreya", serif;
+  --font-name: "Grenze", "Alegreya", serif;
+  --font-body: "Alegreya", serif;
+  --font-label: "Alegreya SC", "Alegreya", serif;
   /* Header banner hues (flame, forest), brightened to read on black */
   --banner-ember: hsl(23 80% 58%);
   --banner-forest: hsl(207 45% 62%);
@@ -16,9 +22,9 @@
 
 html,
 body {
-  font-family: "Quicksand", sans-serif;
-  color: #b0b0b0;
-  font-size: 1.05em;
+  font-family: var(--font-body);
+  color: var(--text-1);
+  font-size: 1.15em;
   max-height: 100% !important;
   min-height: 100vh !important;
   margin: 0;
@@ -62,17 +68,27 @@ html.custom-scrollbar::-webkit-scrollbar {
    the glow and the rings drift on their own layers, by transform only. Drawn by the
    .backdrop element of the layout */
 :root {
-  /* Letter edges split violet and teal, like the glitch: titles and drop caps */
+  /* Letter edges split violet and teal, like the glitch: titles */
   --split-shadow:
-    -0.05em 0 hsl(275 75% 60% / 0.75), 0.05em 0 hsl(190 70% 55% / 0.75),
-    0 0 0.6em hsl(275 70% 50% / 0.35);
+    -0.03em 0 hsl(275 75% 60% / 0.6), 0.03em 0 hsl(190 70% 55% / 0.6),
+    0 0 0.7em hsl(275 70% 50% / 0.25);
   --bg-pattern: url("/assets/main/background.svg");
   /* At the pattern's 10px step: crossing its grid, they draw rosettes */
-  --bg-ring-stops: rgb(9 17 22 / 0.6) 0 3px, transparent 3px 10px;
+  --bg-ring-stops: rgb(7 16 21 / 0.3) 0 3px, transparent 3px 10px;
+  /* The banner's night forest: its blue pines, their grey-green moss, and the one tree
+     on fire */
   --bg-glow:
-    radial-gradient(40% 35% at 25% 30%, hsl(205 40% 40% / 0.35), transparent),
-    radial-gradient(35% 40% at 75% 65%, hsl(165 30% 35% / 0.3), transparent),
-    radial-gradient(30% 30% at 60% 20%, hsl(25 55% 40% / 0.2), transparent);
+    radial-gradient(40% 35% at 25% 30%, hsl(207 45% 30% / 0.2), transparent),
+    radial-gradient(35% 40% at 75% 65%, hsl(150 14% 24% / 0.2), transparent),
+    radial-gradient(22% 22% at 62% 22%, hsl(23 80% 45% / 0.14), transparent);
+  /* Deep shadow on both sides, light only reaching the middle */
+  --bg-shade: linear-gradient(
+    to right,
+    rgb(0 0 0 / 0.85),
+    rgb(0 0 0 / 0.2) 30%,
+    rgb(0 0 0 / 0.2) 70%,
+    rgb(0 0 0 / 0.85)
+  );
 }
 
 /* Spans the whole page; clips the drifting layers, which overhang it */
@@ -93,7 +109,7 @@ html.custom-scrollbar::-webkit-scrollbar {
 }
 
 .backdrop > div {
-  background-image: var(--bg-pattern);
+  background-image: var(--bg-shade), var(--bg-pattern);
 }
 
 .backdrop::after {
@@ -149,14 +165,24 @@ html.custom-scrollbar::-webkit-scrollbar {
   }
 }
 
-/* Titles: angular letters, their edges split violet and teal like the glitch. Not in
-   capitals: Geo's "Ö" has no dots */
+/* Tales' names: gothic letters, like the logo's, seen through a screen: their edges
+   split violet and teal like the glitch */
 .title {
-  font-family: "Geo", "Quicksand", sans-serif;
-  letter-spacing: 0.08em;
+  font-family: var(--font-tale);
+  font-weight: 600;
+  letter-spacing: 0.02em;
   line-height: 1.1;
-  color: hsl(0 0% 90%);
+  color: var(--bone);
   text-shadow: var(--split-shadow);
+}
+
+/* Who tells them: the same letters, unbroken and unsplit, in spaced capitals */
+.artist-name {
+  font-family: var(--font-name);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: none;
 }
 
 /* A dark plate behind a title, dripping from its bottom edge. Drawn on its own layer, so
@@ -179,30 +205,51 @@ html.custom-scrollbar::-webkit-scrollbar {
     url("/assets/main/drips.svg") bottom / 3em 0.4em repeat-x;
 }
 
-/* Long texts: a readable column, opening on a drop cap set like the titles */
+/* Section titles, set as a chapter's: between two roots fading into the dark, each
+   ending on a seed */
+.chapter {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  width: 100%;
+  max-width: 36rem;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 0.4em;
+    background:
+      linear-gradient(var(--banner-forest) 0 0) center / 100% 1px no-repeat,
+      radial-gradient(circle, var(--banner-ember) 0 0.15em, transparent 0.17em) var(--seed) / 0.4em
+        0.4em no-repeat;
+    opacity: 0.7;
+  }
+
+  &::before {
+    --seed: right;
+    mask-image: linear-gradient(to right, transparent, black 60%);
+  }
+
+  &::after {
+    --seed: left;
+    mask-image: linear-gradient(to left, transparent, black 60%);
+  }
+}
+
+/* Long texts: a readable column */
 .story {
   max-width: 62ch;
   margin-inline: auto;
-  line-height: 1.75;
+  line-height: 1.7;
   text-wrap: pretty;
 
   > p + p {
     margin-top: 1em;
   }
-
-  > p:first-child::first-letter {
-    float: left;
-    margin: 0.08em 0.12em 0 0;
-    font-family: "Geo", "Quicksand", sans-serif;
-    font-size: 3.4em;
-    line-height: 0.8;
-    color: hsl(0 0% 90%);
-    text-shadow: var(--split-shadow);
-  }
 }
 
-/* Facts: small angular labels facing their values across the centre. Capitals are
-   safe here, no label has an "Ö" */
+/* Facts: small-capital labels facing their values across the centre */
 .facts {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -211,19 +258,20 @@ html.custom-scrollbar::-webkit-scrollbar {
   dt {
     align-self: center;
     text-align: right;
-    font-family: "Geo", "Quicksand", sans-serif;
-    font-size: 0.8em;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    font-family: var(--font-label);
+    font-weight: 500;
+    font-size: 0.9em;
+    letter-spacing: 0.08em;
     color: hsl(275 35% 72%);
   }
 }
 
-/* A line under a title, in the titles' font but quiet */
+/* A line under a title, in small capitals */
 .byline {
   text-align: center;
-  font-family: "Geo", "Quicksand", sans-serif;
-  letter-spacing: 0.1em;
+  font-family: var(--font-label);
+  font-weight: 500;
+  letter-spacing: 0.05em;
   color: hsl(190 30% 70%);
 }
 

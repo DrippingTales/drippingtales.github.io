@@ -24,18 +24,15 @@
 
 <style>
   nav {
-    font-family: "Geo", "Quicksand", sans-serif;
-    letter-spacing: 0.08em;
+    font-family: var(--font-label);
+    font-weight: 500;
+    letter-spacing: 0.06em;
   }
 
   /* Same size as the links, so the dots share their baseline and sit mid x-height */
   a,
   .separator {
     font-size: 1.15em;
-  }
-
-  a {
-    font-weight: bold;
   }
 
   a.active {

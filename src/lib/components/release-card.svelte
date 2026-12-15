@@ -22,16 +22,17 @@
       class="aspect-square w-100"
       src={imageUrl}
       alt=""
+      glitch={props.glitchOnHover ?? false}
       glitchOnHover={props.glitchOnHover}
       loading={props.priority ? "eager" : "lazy"}
       fetchpriority={props.priority ? "high" : undefined}
     />
   </div>
   <div class="border-t-1 border-gray-700 py-4">
-    <div class="title mb-1 text-center text-xl">{props.release.name}</div>
-    <div class="flex flex-row flex-wrap justify-center">
+    <div class="title mb-1 text-center text-2xl">{props.release.name}</div>
+    <div class="byline flex flex-row flex-wrap justify-center">
       {#if kind?.byArtist && props.release.artist}
-        <span>{kind.label} by {props.release.artist}</span>
+        <span>{kind.label} by <span class="artist-name">{props.release.artist}</span></span>
       {:else if kind}
         <span>{kind.label}</span>
       {/if}
