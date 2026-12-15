@@ -10,7 +10,7 @@
   --bone: hsl(42 30% 86%);
   --font-tale: "Grenze Gotisch", "Alegreya", serif;
   --font-name: "Grenze", "Alegreya", serif;
-  --font-body: "Alegreya", serif;
+  --font-body: "Quicksand", sans-serif;
   --font-label: "Alegreya SC", "Alegreya", serif;
   /* Header banner hues (flame, forest), brightened to read on black */
   --banner-ember: hsl(23 80% 58%);
@@ -220,13 +220,13 @@ html.custom-scrollbar::-webkit-scrollbar {
   position: relative;
   border: var(--frame) solid transparent;
   background:
-    linear-gradient(rgb(0 0 0 / 0.38) 0 0) top / 100% var(--frame) no-repeat,
+    linear-gradient(rgb(0 0 0 / 0.58) 0 0) top / 100% var(--frame) no-repeat,
     url("/assets/main/frame-top.svg") top left / var(--frame) var(--frame) round no-repeat,
     linear-gradient(to bottom, var(--moulding)) top / 100% var(--frame) no-repeat,
-    linear-gradient(rgb(0 0 0 / 0.6) 0 0) bottom / 100% var(--frame) no-repeat,
+    linear-gradient(rgb(0 0 0 / 0.72) 0 0) bottom / 100% var(--frame) no-repeat,
     url("/assets/main/frame-bottom.svg") bottom left / var(--frame) var(--frame) round no-repeat,
     linear-gradient(to top, var(--moulding)) bottom / 100% var(--frame) no-repeat,
-    #0a141b;
+    #070e13;
   background-origin: border-box;
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.7),
@@ -246,7 +246,7 @@ html.custom-scrollbar::-webkit-scrollbar {
 .painting::before {
   left: calc(-1 * var(--frame));
   background:
-    linear-gradient(rgb(0 0 0 / 0.42) 0 0),
+    linear-gradient(rgb(0 0 0 / 0.6) 0 0),
     url("/assets/main/frame-left.svg") top left / var(--frame) var(--frame) no-repeat round,
     linear-gradient(to right, var(--moulding));
   clip-path: polygon(0 0, 100% var(--frame), 100% calc(100% - var(--frame)), 0 100%);
@@ -255,7 +255,7 @@ html.custom-scrollbar::-webkit-scrollbar {
 .painting::after {
   right: calc(-1 * var(--frame));
   background:
-    linear-gradient(rgb(0 0 0 / 0.52) 0 0),
+    linear-gradient(rgb(0 0 0 / 0.67) 0 0),
     url("/assets/main/frame-right.svg") top left / var(--frame) var(--frame) no-repeat round,
     linear-gradient(to left, var(--moulding));
   clip-path: polygon(0 var(--frame), 100% 0, 100% 100%, 0 calc(100% - var(--frame)));
@@ -308,10 +308,9 @@ html.custom-scrollbar::-webkit-scrollbar {
   dt {
     align-self: center;
     text-align: right;
-    font-family: var(--font-label);
-    font-weight: 500;
+    font-family: var(--font-body);
     font-size: 0.9em;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.04em;
     color: hsl(275 35% 72%);
   }
 }
@@ -326,6 +325,8 @@ html.custom-scrollbar::-webkit-scrollbar {
 
   /* Who made it stands out from the year and kind */
   .artist-name {
+    font-family: inherit;
+    font-weight: inherit;
     letter-spacing: inherit;
     color: hsl(190 30% 70%);
     text-decoration-color: currentColor;
