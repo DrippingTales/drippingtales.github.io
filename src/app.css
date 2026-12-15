@@ -318,11 +318,13 @@ html.custom-scrollbar::-webkit-scrollbar {
   }
 }
 
-/* Facts: small-capital labels facing their values across the centre */
+/* Facts: labels facing their values, the pair of columns centred as one block */
 .facts {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: auto auto;
   gap: 0.35em 1em;
+  width: fit-content;
+  margin-inline: auto;
 
   dt {
     align-self: center;
