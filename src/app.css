@@ -12,6 +12,7 @@
   --font-name: "Grenze", "Alegreya", serif;
   --font-body: "Quicksand", sans-serif;
   --font-label: "Alegreya SC", "Alegreya", serif;
+  --font-angular: "Geo", "Quicksand", sans-serif;
   /* Header banner hues (flame, forest), brightened to read on black */
   --banner-ember: hsl(23 80% 58%);
   --banner-forest: hsl(207 45% 62%);
@@ -182,6 +183,13 @@ html.custom-scrollbar::-webkit-scrollbar {
   font-weight: 500;
   letter-spacing: 0.04em;
   text-shadow: none;
+}
+
+/* Names on the lists' cards: angular letters, as the site's titles used to be */
+.angular {
+  font-family: var(--font-angular);
+  font-weight: 400;
+  letter-spacing: 0.08em;
 }
 
 /* A dark plate behind a title, dripping from its bottom edge. Drawn on its own layer, so

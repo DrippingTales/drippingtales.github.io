@@ -22,7 +22,7 @@
       fetchpriority={props.priority ? "high" : undefined}
     />
     <div
-      class="title artist-name plate absolute! inset-x-0 bottom-6 w-auto! pr-[calc(1.5rem+0.6em)]! text-right text-2xl [--plate-opacity:0.5]"
+      class="title artist-name angular plate absolute! inset-x-0 bottom-6 w-auto! pr-[calc(1.5rem+0.6em)]! text-right text-2xl [--plate-opacity:0.5]"
     >
       {props.artist.name}
     </div>

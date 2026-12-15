@@ -29,7 +29,7 @@
     />
   </div>
   <div class="border-t-1 border-gray-700 py-4">
-    <div class="title mb-1 text-center text-2xl">{props.release.name}</div>
+    <div class="title angular mb-1 text-center text-2xl">{props.release.name}</div>
     <div class="byline flex flex-row flex-wrap justify-center">
       {#if kind?.byArtist && props.release.artist}
         <span>{kind.label} by <span class="artist-name">{props.release.artist}</span></span>
