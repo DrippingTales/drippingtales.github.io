@@ -12,7 +12,6 @@
   --font-name: "Grenze", "Alegreya", serif;
   --font-body: "Quicksand", sans-serif;
   --font-label: "Alegreya SC", "Alegreya", serif;
-  --font-angular: "Geo", "Quicksand", sans-serif;
   /* Header banner hues (flame, forest), brightened to read on black */
   --banner-ember: hsl(23 80% 58%);
   --banner-forest: hsl(207 45% 62%);
@@ -185,11 +184,18 @@ html.custom-scrollbar::-webkit-scrollbar {
   text-shadow: none;
 }
 
-/* Names on the lists' cards: angular letters, as the site's titles used to be */
-.angular {
-  font-family: var(--font-angular);
+/* The sections' titles: in the text's letters */
+.heading {
+  font-family: var(--font-body);
   font-weight: 400;
-  letter-spacing: 0.08em;
+  letter-spacing: normal;
+}
+
+/* Names on the lists' cards: in the text's letters, bold */
+.card-name {
+  font-family: var(--font-body);
+  font-weight: bold;
+  letter-spacing: normal;
 }
 
 /* A dark plate behind a title, dripping from its bottom edge. Drawn on its own layer, so
@@ -275,12 +281,17 @@ html.custom-scrollbar::-webkit-scrollbar {
   align-items: center;
   gap: 0.6em;
   width: 100%;
-  max-width: 36rem;
+  /* Wider for bigger titles, so a name fits on one line where it can */
+  max-width: max(36rem, 18em);
+  /* Long names wrap in balanced, centred lines */
+  text-align: center;
+  text-wrap: balance;
 
   &::before,
   &::after {
     content: "";
-    flex: 1;
+    /* Still there beside a name filling the line */
+    flex: 1 0 1em;
     /* A border, not a 1px background: Firefox can snap that away at fractional positions */
     border-top: 1px solid var(--banner-forest);
     opacity: 0.7;

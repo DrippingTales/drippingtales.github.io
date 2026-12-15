@@ -20,7 +20,7 @@
 </svelte:head>
 
 <section class="space-y-2 sm:space-y-4">
-  <h1 class="title chapter mx-auto text-3xl select-none">Music</h1>
+  <h1 class="title heading chapter mx-auto text-3xl select-none">Music</h1>
   <div class="mx-auto grid size-fit grid-flow-row grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {#each data.releases as release, index (release.slug)}
       <a class="size-fit" href={resolve("/releases/[slug]", { slug: release.slug })}>

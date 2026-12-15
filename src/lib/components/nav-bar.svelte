@@ -27,9 +27,8 @@
 
 <style>
   nav {
-    font-family: var(--font-label);
-    font-weight: 500;
-    letter-spacing: 0.06em;
+    font-family: var(--font-body);
+    font-weight: bold;
   }
 
   /* Same size as the links, so the dots share their baseline and sit mid x-height */
