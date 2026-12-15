@@ -14,8 +14,8 @@
 
   // Room below the image for the melt to run into, in image widths
   const EXTENT = 0.24
-  // After the image's glitch
-  const DELAY_MS = 600
+  // Right away: the image's glitch is switched off
+  const DELAY_MS = 0
   const DURATION_MS = 8000
   // Drops gather at the tips of drips this long at least, in image widths
   const DROPPING = 0.035
@@ -40,8 +40,8 @@
     }
   }
 
-  // Slow to start, faster, then settling at its fullest
-  const ease = (time: number) => time * time * (3 - 2 * time)
+  // Under way at once, then slowing as it settles at its fullest
+  const ease = (time: number) => 1 - (1 - time) ** 3
 
   /** The colours along the image's bottom row, which the drips are made of */
   function bottomColours(image: HTMLImageElement) {
